@@ -1,0 +1,1532 @@
+{
+ "lang": "en",
+ "course": "Physics: forces and fields",
+ "exam": {
+  "title": "Final exam",
+  "date": "2030-06-14"
+ },
+ "advice": "Every topic is worth the same. Start with **Forces**: the rest is built on it.",
+ "grading": {
+  "source": "Syllabus.md",
+  "max": 100,
+  "pass": 50,
+  "variables": [
+   {
+    "id": "EX",
+    "name": "Exam",
+    "value": null,
+    "assumed": 50
+   },
+   {
+    "id": "LAB",
+    "name": "Lab work",
+    "value": 65
+   }
+  ],
+  "formulas": [
+   {
+    "id": "N",
+    "name": "Final grade",
+    "expr": "0.7*EX + 0.3*LAB"
+   }
+  ],
+  "final": "N",
+  "target": "EX"
+ },
+ "topics": [
+  {
+   "id": "for",
+   "name": "Forces",
+   "priority": 1,
+   "why": "In the sample exam: 20 points"
+  },
+  {
+   "id": "gra",
+   "name": "Gravity",
+   "priority": 1,
+   "why": "In the sample exam: 20 points"
+  },
+  {
+   "id": "ele",
+   "name": "Electric field",
+   "priority": 2,
+   "why": "In the sample exam: 20 points"
+  },
+  {
+   "id": "mag",
+   "name": "Magnetism",
+   "priority": 2,
+   "why": "In the sample exam: 20 points"
+  },
+  {
+   "id": "wav",
+   "name": "Waves",
+   "priority": 2,
+   "why": "In the sample exam: 20 points"
+  }
+ ],
+ "plan": [
+  {
+   "day": "2030-06-03",
+   "title": "Forces",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Look at the ideas",
+     "theory": [
+      "topic-for"
+     ]
+    },
+    {
+     "text": "Do the exam question",
+     "exercise": "ex-for"
+    }
+   ]
+  },
+  {
+   "day": "2030-06-04",
+   "title": "Gravity",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Look at the ideas",
+     "theory": [
+      "topic-gra"
+     ]
+    },
+    {
+     "text": "Do the exam question",
+     "exercise": "ex-gra"
+    }
+   ]
+  },
+  {
+   "day": "2030-06-05",
+   "title": "Electric field",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Look at the ideas",
+     "theory": [
+      "topic-ele"
+     ]
+    },
+    {
+     "text": "Do the exam question",
+     "exercise": "ex-ele"
+    }
+   ]
+  },
+  {
+   "day": "2030-06-06",
+   "title": "Magnetism",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Look at the ideas",
+     "theory": [
+      "topic-mag"
+     ]
+    },
+    {
+     "text": "Do the exam question",
+     "exercise": "ex-mag"
+    }
+   ]
+  },
+  {
+   "day": "2030-06-07",
+   "title": "Waves",
+   "minutes": 60,
+   "tasks": [
+    {
+     "text": "Look at the ideas",
+     "theory": [
+      "topic-wav"
+     ]
+    },
+    {
+     "text": "Do the exam question",
+     "exercise": "ex-wav"
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ex-for",
+   "topic": "for",
+   "type": "exam",
+   "title": "A block on a slope",
+   "file": "Lecture notes.md",
+   "points": 20,
+   "statement": "A 2 kg block rests on a 30 degree slope. Take g = 10.",
+   "parts": [
+    {
+     "id": "a",
+     "text": "How strong is the pull along the slope?",
+     "hints": [
+      "Which part of the weight points down the slope?"
+     ],
+     "solution": "$$ 2 \\cdot 10 \\cdot \\sin 30 = 10 $$\n10 N, down the slope.",
+     "origin": "own"
+    }
+   ]
+  },
+  {
+   "id": "ex-gra",
+   "topic": "gra",
+   "type": "exam",
+   "title": "A higher satellite",
+   "file": "Lecture notes.md",
+   "points": 20,
+   "statement": "A satellite moves to twice its distance from the planet.",
+   "parts": [
+    {
+     "id": "a",
+     "text": "What happens to the pull?",
+     "hints": [
+      "The distance is squared."
+     ],
+     "solution": "It becomes **4 times weaker**, because $2^2 = 4$.",
+     "origin": "own"
+    }
+   ]
+  },
+  {
+   "id": "ex-ele",
+   "topic": "ele",
+   "type": "exam",
+   "title": "Two equal charges",
+   "file": "Lecture notes.md",
+   "points": 20,
+   "statement": "Two charges of the same sign go from 1 m to 3 m apart.",
+   "parts": [
+    {
+     "id": "a",
+     "text": "What happens to the push between them?",
+     "hints": [
+      "Same law as gravity."
+     ],
+     "solution": "It becomes **9 times weaker**. They still repel.",
+     "origin": "own"
+    }
+   ]
+  },
+  {
+   "id": "ex-mag",
+   "topic": "mag",
+   "type": "exam",
+   "title": "Along the field",
+   "file": "Lecture notes.md",
+   "points": 20,
+   "statement": "A charge enters a magnetic field moving parallel to it.",
+   "parts": [
+    {
+     "id": "a",
+     "text": "What path does it follow?",
+     "hints": [
+      "Only speed across the field counts."
+     ],
+     "solution": "A **straight line**. There is no speed across the field, so there is no push.",
+     "origin": "own"
+    }
+   ]
+  },
+  {
+   "id": "ex-wav",
+   "topic": "wav",
+   "type": "exam",
+   "title": "Crest to trough",
+   "file": "Lecture notes.md",
+   "points": 20,
+   "statement": "Two equal waves meet crest to trough.",
+   "parts": [
+    {
+     "id": "a",
+     "text": "What do you see there?",
+     "hints": [
+      "Add the two heights."
+     ],
+     "solution": "**Nothing moves.** One height cancels the other.",
+     "origin": "own"
+    }
+   ]
+  }
+ ],
+ "drills": [
+  {
+   "id": "d-slope",
+   "topic": "for",
+   "title": "Pull along a slope",
+   "based_on": "Sample exam, question 1",
+   "vars": {
+    "m": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "g": [
+     10
+    ]
+   },
+   "calc": {
+    "w": "m*g"
+   },
+   "statement": "A {m} kg block rests on a 30 degree slope (sin 30 = 0.5, g = 10).",
+   "fields": [
+    {
+     "text": "Weight (N)",
+     "answer": "w",
+     "explain": "{m} · 10",
+     "mistakes": [
+      {
+       "when": "m",
+       "say": "That is the mass. The weight is the mass times g."
+      }
+     ]
+    },
+    {
+     "text": "Pull along the slope (N)",
+     "answer": "w/2",
+     "explain": "{w} · 0.5",
+     "mistakes": [
+      {
+       "when": "w",
+       "say": "That is the whole weight. Only part of it points down the slope."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-square",
+   "topic": "gra",
+   "title": "Further away",
+   "based_on": "Sample exam, question 2",
+   "vars": {
+    "k": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "calc": {},
+   "statement": "A satellite moves {k} times further from the planet.",
+   "fields": [
+    {
+     "text": "How many times weaker is the pull?",
+     "answer": "k*k",
+     "explain": "{k} · {k}",
+     "mistakes": [
+      {
+       "when": "k",
+       "say": "You forgot the square."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-charge",
+   "topic": "ele",
+   "title": "Bigger charges",
+   "based_on": "Sample exam, question 3",
+   "vars": {
+    "a": [
+     2,
+     3,
+     4
+    ],
+    "b": [
+     2,
+     5
+    ]
+   },
+   "calc": {},
+   "statement": "One charge becomes {a} times bigger and the other {b} times bigger.",
+   "fields": [
+    {
+     "text": "How many times stronger is the force?",
+     "answer": "a*b",
+     "explain": "{a} · {b}",
+     "mistakes": [
+      {
+       "when": "a+b",
+       "say": "The charges multiply, they do not add up."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d-string",
+   "topic": "wav",
+   "title": "Notes of a string",
+   "based_on": "Idea: a string that dances on the spot",
+   "vars": {
+    "L": [
+     60,
+     90,
+     120
+    ],
+    "n": [
+     2,
+     3
+    ]
+   },
+   "calc": {},
+   "statement": "A {L} cm string moves with {n} half waves.",
+   "fields": [
+    {
+     "text": "Wavelength (cm)",
+     "answer": "2*L/n",
+     "explain": "2 · {L} / {n}",
+     "mistakes": [
+      {
+       "when": "L/n",
+       "say": "That is half a wavelength."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "theory": [
+  {
+   "id": "see-slope",
+   "topic": "for",
+   "widget": {
+    "type": "scene",
+    "flat": true,
+    "size": 2.7,
+    "title": "A block on a slope",
+    "help": "Change the angle and the friction. When does it start to slide?",
+    "controls": [
+     {
+      "id": "a",
+      "name": "Angle",
+      "min": 5,
+      "max": 55,
+      "value": 30,
+      "step": 5
+     },
+     {
+      "id": "m",
+      "name": "Friction",
+      "min": 0,
+      "max": 1,
+      "value": 0.3,
+      "step": 0.1
+     }
+    ],
+    "calc": {
+     "th": "a*pi/180",
+     "sl": "tan(th)>m",
+     "X": "-2.3+qx*cos(th)-0.33*sin(th)",
+     "Z": "-1.6+qx*sin(th)+0.33*cos(th)",
+     "fr": "cond(sl,m*cos(th),sin(th))"
+    },
+    "items": [
+     {
+      "kind": "face",
+      "color": "7",
+      "points": [
+       [
+        "-2.3",
+        "0",
+        "-1.6"
+       ],
+       [
+        "-2.3+4.4*cos(th)",
+        "0",
+        "-1.6"
+       ],
+       [
+        "-2.3+4.4*cos(th)",
+        "0",
+        "-1.6+4.4*sin(th)"
+       ]
+      ]
+     },
+     {
+      "kind": "body",
+      "id": "q",
+      "start": [
+       "3.2",
+       "0",
+       "0"
+      ],
+      "acceleration": [
+       "cond(sl,-2.5*(sin(th)-m*cos(th)),0)",
+       "0",
+       "0"
+      ],
+      "until": "x<0.5",
+      "r": "0"
+     },
+     {
+      "kind": "box",
+      "at": [
+       "X",
+       "0",
+       "Z"
+      ],
+      "size": [
+       "0.85",
+       "0.5",
+       "0.62"
+      ],
+      "tilt": "th",
+      "color": "1"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "X",
+       "0",
+       "Z"
+      ],
+      "vector": [
+       "0",
+       "0",
+       "-1.4"
+      ],
+      "color": "6",
+      "text": "weight"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "X",
+       "0",
+       "Z"
+      ],
+      "vector": [
+       "-1.4*cos(th)*sin(th)",
+       "0",
+       "1.4*cos(th)*cos(th)"
+      ],
+      "color": "0",
+      "text": "push of the slope"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "X",
+       "0",
+       "Z"
+      ],
+      "vector": [
+       "1.4*fr*cos(th)",
+       "0",
+       "1.4*fr*sin(th)"
+      ],
+      "color": "2",
+      "text": "friction",
+      "only": "fr>0.05"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-throw",
+   "topic": "for",
+   "widget": {
+    "type": "scene",
+    "flat": true,
+    "size": 2.7,
+    "title": "Throw the ball",
+    "help": "Which angle goes furthest?",
+    "controls": [
+     {
+      "id": "a",
+      "name": "Angle",
+      "min": 15,
+      "max": 75,
+      "value": 45,
+      "step": 5
+     },
+     {
+      "id": "v0",
+      "name": "Speed",
+      "min": 16,
+      "max": 32,
+      "value": 28
+     }
+    ],
+    "calc": {
+     "th": "a*pi/180",
+     "V": "v0/10"
+    },
+    "items": [
+     {
+      "kind": "box",
+      "at": [
+       "0",
+       "0",
+       "-1.72"
+      ],
+      "size": [
+       "6",
+       "1",
+       "0.12"
+      ],
+      "color": "7"
+     },
+     {
+      "kind": "body",
+      "id": "q",
+      "start": [
+       "-2.5",
+       "0",
+       "-1.5"
+      ],
+      "velocity": [
+       "V*cos(th)",
+       "0",
+       "V*sin(th)"
+      ],
+      "acceleration": [
+       "0",
+       "0",
+       "-1.8"
+      ],
+      "until": "z<-1.52",
+      "trail": 400,
+      "color": "1",
+      "r": "0.13"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "qx",
+       "0",
+       "qz"
+      ],
+      "vector": [
+       "qvx*0.45",
+       "0",
+       "0"
+      ],
+      "color": "0"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "qx",
+       "0",
+       "qz"
+      ],
+      "vector": [
+       "0",
+       "0",
+       "qvz*0.45"
+      ],
+      "color": "6"
+     }
+    ],
+    "values": [
+     {
+      "text": "Range",
+      "expr": "V*V*sin(2*th)/1.8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-orbit",
+   "topic": "gra",
+   "widget": {
+    "type": "scene",
+    "size": 3,
+    "pitch": 0.75,
+    "title": "Launch a satellite",
+    "help": "The red arrow is the pull. It always points at the planet.",
+    "controls": [
+     {
+      "id": "s",
+      "name": "Launch speed",
+      "min": 6,
+      "max": 21,
+      "value": 14
+     }
+    ],
+    "items": [
+     {
+      "kind": "ball",
+      "at": [
+       "0",
+       "0",
+       "0"
+      ],
+      "r": "0.5",
+      "color": "0"
+     },
+     {
+      "kind": "body",
+      "id": "q",
+      "start": [
+       "2",
+       "0",
+       "0"
+      ],
+      "velocity": [
+       "0",
+       "s/10",
+       "0"
+      ],
+      "acceleration": [
+       "-4*x/pow(x*x+y*y,1.5)",
+       "-4*y/pow(x*x+y*y,1.5)",
+       "0"
+      ],
+      "until": "cond(x*x+y*y<0.4,1,x*x+y*y>36)",
+      "trail": 700,
+      "color": "1",
+      "r": "0.13"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "qx",
+       "qy",
+       "0"
+      ],
+      "vector": [
+       "-3*qx/pow(qx*qx+qy*qy,1.5)",
+       "-3*qy/pow(qx*qx+qy*qy,1.5)",
+       "0"
+      ],
+      "color": "6",
+      "text": "pull"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "qx",
+       "qy",
+       "0"
+      ],
+      "vector": [
+       "qvx*0.6",
+       "qvy*0.6",
+       "0"
+      ],
+      "color": "2",
+      "text": "speed"
+     }
+    ],
+    "values": [
+     {
+      "text": "Distance",
+      "expr": "sqrt(qx*qx+qy*qy)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-inverse",
+   "topic": "gra",
+   "widget": {
+    "type": "scene",
+    "size": 3,
+    "title": "Field lines around a planet",
+    "help": "Move the frame away: fewer lines go through it.",
+    "controls": [
+     {
+      "id": "d",
+      "name": "Distance",
+      "min": 1,
+      "max": 2.6,
+      "value": 1,
+      "step": 0.2
+     }
+    ],
+    "items": [
+     {
+      "kind": "ball",
+      "at": [
+       "0",
+       "0",
+       "0"
+      ],
+      "r": "0.4",
+      "color": "0"
+     },
+     {
+      "kind": "field",
+      "vector": [
+       "-x/pow((x*x+y*y+z*z),1.5)",
+       "-y/pow((x*x+y*y+z*z),1.5)",
+       "-z/pow((x*x+y*y+z*z),1.5)"
+      ],
+      "repeat": "40",
+      "seed": [
+       "1.6*cos(p*2.39996)*sqrt(1-pow(1-(p+0.5)/20,2))",
+       "1.6*sin(p*2.39996)*sqrt(1-pow(1-(p+0.5)/20,2))",
+       "1.6*(1-(p+0.5)/20)"
+      ],
+      "max": 9,
+      "color": "0"
+     },
+     {
+      "kind": "face",
+      "points": [
+       [
+        "d",
+        "-0.5",
+        "-0.5"
+       ],
+       [
+        "d",
+        "0.5",
+        "-0.5"
+       ],
+       [
+        "d",
+        "0.5",
+        "0.5"
+       ],
+       [
+        "d",
+        "-0.5",
+        "0.5"
+       ]
+      ],
+      "color": "1",
+      "alpha": 0.6
+     }
+    ],
+    "values": [
+     {
+      "text": "Strength",
+      "expr": "1/(d*d)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-charges",
+   "topic": "ele",
+   "widget": {
+    "type": "scene",
+    "size": 2.7,
+    "title": "The field of two charges",
+    "help": "Change the second charge from negative to positive.",
+    "controls": [
+     {
+      "id": "b",
+      "name": "Second charge",
+      "min": -3,
+      "max": 3,
+      "value": -2
+     }
+    ],
+    "items": [
+     {
+      "kind": "ball",
+      "at": [
+       "-1.1",
+       "0",
+       "0"
+      ],
+      "r": "0.27",
+      "color": "6",
+      "text": "+"
+     },
+     {
+      "kind": "ball",
+      "at": [
+       "1.1",
+       "0",
+       "0"
+      ],
+      "r": "0.27",
+      "color": "0",
+      "text": "–",
+      "only": "b<0"
+     },
+     {
+      "kind": "ball",
+      "at": [
+       "1.1",
+       "0",
+       "0"
+      ],
+      "r": "0.27",
+      "color": "6",
+      "text": "+",
+      "only": "b>0"
+     },
+     {
+      "kind": "field",
+      "vector": [
+       "2*(x+1.1)/pow((x+1.1)*(x+1.1)+y*y+z*z,1.5)+b*(x-1.1)/pow((x-1.1)*(x-1.1)+y*y+z*z,1.5)",
+       "2*(y)/pow((x+1.1)*(x+1.1)+y*y+z*z,1.5)+b*(y)/pow((x-1.1)*(x-1.1)+y*y+z*z,1.5)",
+       "2*(z)/pow((x+1.1)*(x+1.1)+y*y+z*z,1.5)+b*(z)/pow((x-1.1)*(x-1.1)+y*y+z*z,1.5)"
+      ],
+      "repeat": "cond(b>0,40,24)",
+      "seed": [
+       "cond(p<24,-1.1,1.1)+0.3*cond(p<24,cos(0.45+0.8*floor(mod(p,24)/8)),-cos(0.45+0.8*floor(mod(p,24)/8)))",
+       "0.3*sin(0.45+0.8*floor(mod(p,24)/8))*cos(p*pi/4)",
+       "0.3*sin(0.45+0.8*floor(mod(p,24)/8))*sin(p*pi/4)"
+      ],
+      "max": 34,
+      "color": "1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-testcharge",
+   "topic": "ele",
+   "widget": {
+    "type": "scene",
+    "flat": true,
+    "size": 2.5,
+    "title": "Between two charged plates",
+    "help": "Change the charge. What happens at zero?",
+    "controls": [
+     {
+      "id": "k",
+      "name": "Charge",
+      "min": -3,
+      "max": 3,
+      "value": 2
+     }
+    ],
+    "items": [
+     {
+      "kind": "box",
+      "at": [
+       "0",
+       "0",
+       "1.4"
+      ],
+      "size": [
+       "5",
+       "1",
+       "0.16"
+      ],
+      "color": "6"
+     },
+     {
+      "kind": "box",
+      "at": [
+       "0",
+       "0",
+       "-1.4"
+      ],
+      "size": [
+       "5",
+       "1",
+       "0.16"
+      ],
+      "color": "0"
+     },
+     {
+      "kind": "arrow",
+      "repeat": "9",
+      "from": [
+       "-2+0.5*p",
+       "0",
+       "1.2"
+      ],
+      "vector": [
+       "0",
+       "0",
+       "-2.3"
+      ],
+      "width": 2,
+      "color": "7"
+     },
+     {
+      "kind": "body",
+      "id": "q",
+      "start": [
+       "-2.4",
+       "0",
+       "0"
+      ],
+      "velocity": [
+       "1.3",
+       "0",
+       "0"
+      ],
+      "acceleration": [
+       "0",
+       "0",
+       "-0.22*k"
+      ],
+      "until": "cond(x>2.5,1,z*z>1.6)",
+      "trail": 300,
+      "color": "1",
+      "r": "0.13"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "qx",
+       "0",
+       "qz"
+      ],
+      "vector": [
+       "0",
+       "0",
+       "-0.35*k"
+      ],
+      "color": "2",
+      "text": "force",
+      "only": "k!=0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-wire",
+   "topic": "mag",
+   "widget": {
+    "type": "scene",
+    "size": 2.7,
+    "pitch": 0.45,
+    "title": "The field around a wire",
+    "help": "Flip the current and watch the field turn around.",
+    "controls": [
+     {
+      "id": "i",
+      "name": "Current",
+      "options": [
+       "Upwards",
+       "Downwards"
+      ],
+      "value": 0
+     }
+    ],
+    "calc": {
+     "s": "cond(i==0,1,-1)"
+    },
+    "items": [
+     {
+      "kind": "box",
+      "at": [
+       "0",
+       "0",
+       "0"
+      ],
+      "size": [
+       "0.14",
+       "0.14",
+       "4.4"
+      ],
+      "color": "1"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "0",
+       "0",
+       "1.3*s"
+      ],
+      "vector": [
+       "0",
+       "0",
+       "1*s"
+      ],
+      "color": "6",
+      "text": "current",
+      "width": 6
+     },
+     {
+      "kind": "field",
+      "vector": [
+       "-s*y/(x*x+y*y)",
+       "s*x/(x*x+y*y)",
+       "0"
+      ],
+      "repeat": "9",
+      "seed": [
+       "0.7*(1+mod(p,3))",
+       "0",
+       "1.4*(floor(p/3)-1)"
+      ],
+      "color": "0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-magnet",
+   "topic": "mag",
+   "widget": {
+    "type": "scene",
+    "size": 2.1,
+    "yaw": -0.5,
+    "pitch": 0.25,
+    "title": "A magnet in 3D",
+    "help": "Drag it to look from every side.",
+    "items": [
+     {
+      "kind": "box",
+      "at": [
+       "0",
+       "0",
+       "0.4"
+      ],
+      "size": [
+       "0.5",
+       "0.5",
+       "0.8"
+      ],
+      "color": "6"
+     },
+     {
+      "kind": "box",
+      "at": [
+       "0",
+       "0",
+       "-0.4"
+      ],
+      "size": [
+       "0.5",
+       "0.5",
+       "0.8"
+      ],
+      "color": "0"
+     },
+     {
+      "kind": "text",
+      "at": [
+       "0",
+       "0",
+       "1.05"
+      ],
+      "text": "N"
+     },
+     {
+      "kind": "text",
+      "at": [
+       "0",
+       "0",
+       "-1.2"
+      ],
+      "text": "S"
+     },
+     {
+      "kind": "field",
+      "vector": [
+       "x/pow(x*x+y*y+(z-0.8)*(z-0.8),1.5)-x/pow(x*x+y*y+(z+0.8)*(z+0.8),1.5)",
+       "y/pow(x*x+y*y+(z-0.8)*(z-0.8),1.5)-y/pow(x*x+y*y+(z+0.8)*(z+0.8),1.5)",
+       "(z-0.8)/pow(x*x+y*y+(z-0.8)*(z-0.8),1.5)-(z+0.8)/pow(x*x+y*y+(z+0.8)*(z+0.8),1.5)"
+      ],
+      "repeat": "24",
+      "seed": [
+       "(0.7+0.8*floor(p/8))*cos((p+0.5*floor(p/8))*pi/4)",
+       "(0.7+0.8*floor(p/8))*sin((p+0.5*floor(p/8))*pi/4)",
+       "0"
+      ],
+      "max": 7,
+      "color": "2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-magforce",
+   "topic": "mag",
+   "widget": {
+    "type": "scene",
+    "size": 2.7,
+    "pitch": 0.22,
+    "title": "A charge in a magnetic field",
+    "help": "The blue lines are the field. Change the direction of launch.",
+    "controls": [
+     {
+      "id": "a",
+      "name": "Angle to the field",
+      "min": 0,
+      "max": 90,
+      "value": 60,
+      "step": 15
+     },
+     {
+      "id": "b",
+      "name": "Field strength",
+      "min": 1,
+      "max": 5,
+      "value": 3
+     }
+    ],
+    "calc": {
+     "th": "a*pi/180"
+    },
+    "items": [
+     {
+      "kind": "field",
+      "vector": [
+       "0",
+       "0",
+       "1"
+      ],
+      "repeat": "9",
+      "seed": [
+       "1.5*(mod(p,3)-1)",
+       "1.5*(floor(p/3)-1)",
+       "0"
+      ],
+      "color": "0"
+     },
+     {
+      "kind": "body",
+      "id": "q",
+      "start": [
+       "0",
+       "0",
+       "-2.2"
+      ],
+      "velocity": [
+       "1.6*sin(th)",
+       "0",
+       "1.6*cos(th)+0.0001"
+      ],
+      "acceleration": [
+       "b*vy",
+       "-b*vx",
+       "0"
+      ],
+      "until": "z>2.4",
+      "trail": 900,
+      "color": "1",
+      "r": "0.15",
+      "text": "+"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "qx",
+       "qy",
+       "qz"
+      ],
+      "vector": [
+       "qvx*0.55",
+       "qvy*0.55",
+       "qvz*0.55"
+      ],
+      "color": "2",
+      "text": "speed"
+     },
+     {
+      "kind": "arrow",
+      "from": [
+       "qx",
+       "qy",
+       "qz"
+      ],
+      "vector": [
+       "0.17*b*qvy",
+       "-0.17*b*qvx",
+       "0"
+      ],
+      "color": "6",
+      "text": "push",
+      "only": "a>0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-interfere",
+   "topic": "wav",
+   "widget": {
+    "type": "scene",
+    "size": 3.1,
+    "pitch": 0.6,
+    "title": "Two drops in a pond",
+    "help": "Move the drops apart. Find the lines where the water stays still.",
+    "controls": [
+     {
+      "id": "d",
+      "name": "Separation",
+      "min": 0,
+      "max": 3,
+      "value": 2,
+      "step": 0.5
+     }
+    ],
+    "items": [
+     {
+      "kind": "surface",
+      "n": 36,
+      "range": [
+       "-3",
+       "3"
+      ],
+      "z": "0.24*(sin(5*sqrt((x-d/2)*(x-d/2)+y*y)-4*t)+sin(5*sqrt((x+d/2)*(x+d/2)+y*y)-4*t))",
+      "color": "0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "see-standing",
+   "topic": "wav",
+   "widget": {
+    "type": "scene",
+    "flat": true,
+    "size": 2.5,
+    "title": "A guitar string",
+    "help": "Each number is one of the notes of the string.",
+    "controls": [
+     {
+      "id": "n",
+      "name": "Half waves",
+      "min": 1,
+      "max": 6,
+      "value": 3
+     }
+    ],
+    "items": [
+     {
+      "kind": "curve",
+      "at": [
+       "s",
+       "0",
+       "0.9*sin(n*pi*(s+2.3)/4.6)*cos(4*t)"
+      ],
+      "range": [
+       "-2.3",
+       "2.3"
+      ],
+      "color": "1",
+      "width": 5
+     },
+     {
+      "kind": "curve",
+      "at": [
+       "s",
+       "0",
+       "0.9*sin(n*pi*(s+2.3)/4.6)"
+      ],
+      "range": [
+       "-2.3",
+       "2.3"
+      ],
+      "color": "7",
+      "width": 1
+     },
+     {
+      "kind": "curve",
+      "at": [
+       "s",
+       "0",
+       "-0.9*sin(n*pi*(s+2.3)/4.6)"
+      ],
+      "range": [
+       "-2.3",
+       "2.3"
+      ],
+      "color": "7",
+      "width": 1
+     },
+     {
+      "kind": "ball",
+      "repeat": "n+1",
+      "at": [
+       "-2.3+4.6*p/n",
+       "0",
+       "0"
+      ],
+      "r": "0.08",
+      "color": "6"
+     }
+    ]
+   }
+  }
+ ],
+ "tests": [
+  {
+   "id": "t1",
+   "topic": "for",
+   "question": "A block sits still on a slope. The friction is...",
+   "options": [
+    "equal to the pull down the slope",
+    "zero",
+    "bigger than the pull down the slope"
+   ],
+   "correct": 0,
+   "explain": "If it does not move, the forces along the slope cancel."
+  },
+  {
+   "id": "t2",
+   "topic": "for",
+   "question": "You throw a ball. At the top of its path, its speed is...",
+   "options": [
+    "only sideways",
+    "zero",
+    "only downwards"
+   ],
+   "correct": 0,
+   "explain": "Gravity has stopped the upward part. Nothing has touched the sideways part."
+  },
+  {
+   "id": "t3",
+   "topic": "gra",
+   "text": "At three times the distance, gravity is [[9|nine]] times weaker.",
+   "explain": "3 squared is 9."
+  },
+  {
+   "id": "t4",
+   "topic": "ele",
+   "question": "Field lines bend away from each other. The charges are...",
+   "options": [
+    "of the same sign",
+    "of opposite signs"
+   ],
+   "correct": 0,
+   "explain": "Lines that join show attraction. Lines that avoid each other show repulsion."
+  },
+  {
+   "id": "t5",
+   "topic": "mag",
+   "question": "A magnetic field pushes a moving charge. Its speed...",
+   "options": [
+    "stays the same",
+    "goes up",
+    "goes down"
+   ],
+   "correct": 0,
+   "explain": "The push is always sideways: it changes direction, not speed."
+  },
+  {
+   "id": "t6",
+   "topic": "wav",
+   "text": "Two waves that meet crest to trough [[cancel|cancel out]].",
+   "explain": "One height is the opposite of the other."
+  }
+ ],
+ "videos": [
+  {
+   "id": "v-spiral",
+   "topic": "mag",
+   "idea": "magforce",
+   "title": "Why does a charge spiral?",
+   "shots": [
+    {
+     "say": "A charge flies into a magnetic field. The blue lines are the field.",
+     "card": "see-magforce",
+     "set": {
+      "a": 90,
+      "b": 3
+     }
+    },
+    {
+     "say": "The red push always points sideways to the speed. So the charge turns, and turns again: a circle.",
+     "card": "see-magforce",
+     "seconds": 8
+    },
+    {
+     "say": "Launch it along the field instead. No push at all: a straight line.",
+     "card": "see-magforce",
+     "set": {
+      "a": 0
+     }
+    },
+    {
+     "say": "Now something in between. It moves along the field and circles at the same time. That is the spiral.",
+     "card": "see-magforce",
+     "set": {
+      "a": 60
+     },
+     "seconds": 9
+    },
+    {
+     "say": "Only the speed across the field counts. The push turns the charge, but never speeds it up.",
+     "show": "$$ F = \\underbrace{q}_{\\text{charge}} \\cdot \\underbrace{v}_{\\text{speed across the field}} \\cdot \\underbrace{B}_{\\text{field}} $$"
+    }
+   ]
+  },
+  {
+   "id": "v-orbit",
+   "topic": "gra",
+   "idea": "orbit",
+   "title": "Why does the Moon not fall?",
+   "shots": [
+    {
+     "say": "The planet pulls the satellite straight towards itself. Always. So why does it not crash?",
+     "card": "see-orbit",
+     "set": {
+      "s": 14
+     }
+    },
+    {
+     "say": "Throw it too slowly, and it does crash.",
+     "card": "see-orbit",
+     "set": {
+      "s": 6
+     },
+     "seconds": 5
+    },
+    {
+     "say": "With just enough sideways speed, it falls and misses. Again and again.",
+     "card": "see-orbit",
+     "set": {
+      "s": 14
+     },
+     "seconds": 10
+    },
+    {
+     "say": "Faster still, and it climbs far away.",
+     "card": "see-orbit",
+     "set": {
+      "s": 18
+     },
+     "seconds": 6
+    },
+    {
+     "say": "So the Moon is falling. It just keeps missing us.",
+     "show": "**An orbit = falling + enough sideways speed**"
+    }
+   ]
+  },
+  {
+   "id": "v-slope",
+   "topic": "for",
+   "idea": "slope",
+   "title": "When does it start to slide?",
+   "shots": [
+    {
+     "say": "A block on a gentle slope. Friction, the green arrow, holds it still.",
+     "card": "see-slope",
+     "set": {
+      "a": 10,
+      "m": 0.5
+     }
+    },
+    {
+     "say": "Raise the slope little by little. Friction grows to hold the block, until it cannot grow any more.",
+     "card": "see-slope",
+     "set": {
+      "a": 10
+     },
+     "to": {
+      "a": 40
+     },
+     "seconds": 10
+    },
+    {
+     "say": "Past that angle, the pull down the slope wins, and the block slides.",
+     "card": "see-slope",
+     "set": {
+      "a": 40
+     }
+    },
+    {
+     "say": "The mass cancels out. Heavy or light, both slide at the same angle.",
+     "show": "$$ \\tan\\theta > \\mu $$"
+    }
+   ]
+  }
+ ]
+}
