@@ -4,6 +4,10 @@ import ast, json, math, operator, random, re, sys, time
 from datetime import date
 from pathlib import Path
 
+# Windows consoles are not UTF-8 by default: accents would be saved wrong
+for stream, enc in ((sys.stdin, "utf-8-sig"), (sys.stdout, "utf-8"), (sys.stderr, "utf-8")):
+    if hasattr(stream, "reconfigure"): stream.reconfigure(encoding=enc)
+
 SKILL = Path(__file__).resolve().parent.parent
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
        ast.Gt: operator.gt, ast.GtE: operator.ge, ast.Lt: operator.lt, ast.LtE: operator.le,
@@ -74,6 +78,7 @@ def load(origin, c=None):
     """course.json plus notes/**/*.md, which hold all the theory, plus the interface texts."""
     c = json.loads(json.dumps(c)) if c else json.loads(origin.read_text("utf-8"))
     c["lang"] = c.get("lang") or "en"
+    c.setdefault("theory", [])
     c["ui"] = load_locale(c["lang"], origin.parent)
     topics, ideas, seen = {t["id"]: t for t in c["topics"]}, {}, set()
     items = lambda t: [x[2:].strip() for x in t.splitlines() if x.startswith("- ")]

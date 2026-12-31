@@ -4,6 +4,10 @@ import argparse, html, os, re, shutil, subprocess, sys, unicodedata, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+# Windows consoles are not UTF-8 by default: accents would be saved wrong
+for stream, enc in ((sys.stdin, "utf-8-sig"), (sys.stdout, "utf-8"), (sys.stderr, "utf-8")):
+    if hasattr(stream, "reconfigure"): stream.reconfigure(encoding=enc)
+
 KINDS = [   # by file name, in several languages; add yours
     ("syllabus", r"syllab|rubric|grading|course.?(outline|guide|info)|gu[ií]a.*(docent|doc)|plan.?docente|r[uú]brica|avaluaci|evaluaci|programme|modulhandbuch|programma|ementa|present.*(assig|asig)"),
     ("exam", r"exam|midterm|\bfinals?\b|past.?paper|parcial|convocat|klausur|pr[uü]fung|partiel|esame|\bprova"),

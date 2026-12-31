@@ -18,6 +18,10 @@ These instructions are in English, but the student should never notice.
 - **If that language is not in `locales/`, translate it yourself.** `python3 <skill>/scripts/locales.py <lang>` prints the missing texts. Fill in the values, keep every `{0}`, and pass the JSON back through standard input: `python3 <skill>/scripts/locales.py <lang> <folder>/Study/locale.json`. It takes a minute and only happens once.
 - Keys and special values of the data format (`topic`, `exam`, `read`...) stay in English in every language.
 
+## Commands
+
+The commands below say `python3`. On Windows use `py` if that is not there. `<skill>` is the folder of this file.
+
 ## What to do
 
 | Situation | Go to |
@@ -32,7 +36,7 @@ Below, `Study/` is the folder that holds `course.json`. Use the one that exists,
 
 ## Prepare the course
 
-1. **Inventory.** Run `python3 <skill>/scripts/inventory.py <folder> --out <temp folder>`. It sorts files by name and extracts their text. Files marked `NO TEXT` are scans or photos: look at them as images. The names are a guess, so check what it did not recognise.
+1. **Inventory.** Run `python3 <skill>/scripts/inventory.py <folder> --out <temp folder>`. It sorts files by name and extracts their text. Files marked `NO TEXT` are scans or photos: look at them as images. The names are a guess, so check what it did not recognise. If it says `pdftotext is missing`, go on without it: read the PDFs directly with your own file tool, a few pages at a time, starting with the syllabus and past exams.
 2. **Grading.** Read the whole syllabus. Note weights, minimums, resits, conditions and compulsory work. If two documents disagree, show it; do not pick one silently.
 3. **Questions.** Ask only what is missing and changes the plan: exam date, grades so far, real hours per day, other exams nearby. All in one message.
 4. **What comes up.** Open every past exam. For each problem note topic, type and points, and whether it belongs to the exam this student will sit. What repeats with most points goes first. Say how many exams this is based on: it is a hint, not a promise.
