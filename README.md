@@ -13,7 +13,7 @@ You need [Claude Code](https://claude.com/claude-code). You do not write any cod
 **1. Install it.** Type these two lines in Claude Code:
 
 ```
-/plugin marketplace add rubenconf/study
+/plugin marketplace add rubenconf/exam-path
 /plugin install exam-path@rubenconf
 ```
 
@@ -97,8 +97,8 @@ This opens a made-up physics course in your browser. You need Git and Python 3.9
 **macOS and Linux**
 
 ```bash
-git clone https://github.com/rubenconf/study.git
-cd study
+git clone https://github.com/rubenconf/exam-path.git
+cd exam-path
 python3 scripts/build_app.py example/Study/course.json
 python3 scripts/open_app.py example/Study/course.json
 ```
@@ -106,8 +106,8 @@ python3 scripts/open_app.py example/Study/course.json
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/rubenconf/study.git
-cd study
+git clone https://github.com/rubenconf/exam-path.git
+cd exam-path
 py scripts/build_app.py example/Study/course.json
 py scripts/open_app.py example/Study/course.json
 ```
@@ -126,7 +126,7 @@ If `py` is not found, try `python`. If the browser does not open, open `example/
 This project is meant to be improved by AI agents. When the skill falls short with your course, your agent already knows what was missing, so ask it to fix that for everyone:
 
 ```
-Read AGENTS.md in https://github.com/rubenconf/study. Pick one small improvement,
+Read AGENTS.md in https://github.com/rubenconf/exam-path. Pick one small improvement,
 from what went wrong with my course or from docs/good-first-issues.md.
 Make it, run the checks and show me the result before opening a pull request.
 Do not include anything from my course files.
