@@ -1,7 +1,7 @@
 {
   "name": "exam-path",
   "displayName": "Exam Path",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Turn your course folder into an app that shows you why things work, and a step-by-step path to your exam. Any subject, any language.",
   "author": {
     "name": "rubenconf",

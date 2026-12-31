@@ -10,7 +10,13 @@ A free [Claude Code](https://claude.com/claude-code) skill for any subject, in a
 
 You need [Claude Code](https://claude.com/claude-code). You do not write any code: you talk to it.
 
-**1. Install it.** Type these two lines in Claude Code:
+**1. Install it.** With Node.js, on any system:
+
+```bash
+npx skills add rubenconf/exam-path -g -a claude-code
+```
+
+Or without Node.js, type these two lines in Claude Code:
 
 ```
 /plugin marketplace add rubenconf/exam-path
@@ -24,7 +30,7 @@ cd path/to/your/course
 claude
 ```
 
-**3. Say "help me study"**, or type `/exam-path:exam-path`. Claude reads the folder, asks for what is missing (exam date, grades, hours a day) and builds the app.
+**3. Say "help me study"**, or type `/exam-path`. Claude reads the folder, asks for what is missing (exam date, grades, hours a day) and builds the app.
 
 **4. Then just ask**, in your language:
 
@@ -88,7 +94,7 @@ On Debian or Ubuntu, the first line may ask for `sudo apt install python3-venv`.
 
 - Python scripts that read your course folder, and write only in its `Study` folder. They need Python 3.9 or later and install nothing.
 - A small recorder of your answers, reachable only from your computer. It writes `Study/activity.jsonl` and stops after 6 hours without use.
-- Nothing is sent to any server of this project: there is none. Claude reads your files the way it always does.
+- Nothing is sent to any server of this project: there is none. The `npx skills` installer, made by Vercel, counts installs anonymously; `DISABLE_TELEMETRY=1` turns that off. Claude reads your files the way it always does.
 
 ## See an example without Claude
 
@@ -132,6 +138,6 @@ Make it, run the checks and show me the result before opening a pull request.
 Do not include anything from my course files.
 ```
 
-[AGENTS.md](AGENTS.md) has the steps and rules, and every pull request is checked automatically on Linux, macOS and Windows. Contributing by hand is welcome too: see [CONTRIBUTING.md](CONTRIBUTING.md).
+[AGENTS.md](AGENTS.md) has the steps and rules. One command uses the whole app as a student would and says what broke, and GitHub repeats it on Linux, macOS and Windows for every pull request. Contributing by hand is welcome too: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [MIT license](LICENSE)

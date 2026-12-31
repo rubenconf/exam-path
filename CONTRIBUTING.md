@@ -13,10 +13,11 @@ Fork the repository, clone your fork into a normal folder and create a branch. T
 ```bash
 python3 scripts/locales.py
 python3 scripts/build_app.py example/Study/course.json
+python3 scripts/test_app.py example/Study/course.json
 python3 scripts/open_app.py example/Study/course.json
 ```
 
-The first says `OK` for every language, the second starts with `OK`, and the third opens the example. Look at what you changed, also in a narrow window.
+The first says `OK` for every language and the second starts with `OK`. The third needs Chrome, Chromium or Edge: it uses the whole app in a hidden window and ends with `OK` or a list of what broke. The last opens the example. Look at what you changed, also in a narrow window.
 
 ## Add a language
 

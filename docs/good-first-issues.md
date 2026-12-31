@@ -7,6 +7,7 @@ Ten small tasks, ready for an AI agent or a person. Agents: read [AGENTS.md](../
 ```bash
 python3 scripts/locales.py
 python3 scripts/build_app.py example/Study/course.json
+python3 scripts/test_app.py example/Study/course.json
 python3 scripts/open_app.py example/Study/course.json
 ```
 

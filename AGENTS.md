@@ -11,9 +11,10 @@ Exam Path is a Claude Code skill that turns a folder of course files into a stud
 1. **Pick one task.** Use what the person you work for asked. Otherwise, take one from [docs/good-first-issues.md](docs/good-first-issues.md), or something that failed while using the skill.
 2. **Check that nobody is on it.** Search the open issues and pull requests first.
 3. **Follow the recipe** in [CONTRIBUTING.md](CONTRIBUTING.md). For scenes, notes and data, read [references/format.md](references/format.md).
-4. **Run the checks** below and fix what they report.
-5. **Look at the result.** If something visible changes, open the app in a browser, move the controls and take a screenshot. A scene that builds can still be unreadable or wrong.
-6. **Open the pull request**, once the person you work for agrees, and fill in the template.
+4. **Try your copy in Claude Code**, if you change what the tutor does: `claude --plugin-dir path/to/your/clone`, from a folder with a made-up course.
+5. **Run the checks** below and fix what they report.
+6. **Look at the result.** If something visible changes, open the app in a browser, move the controls and take a screenshot. A scene that builds can still be unreadable or wrong.
+7. **Open the pull request**, once the person you work for agrees, and fill in the template.
 
 ## Checks
 
@@ -22,10 +23,11 @@ On Windows, use `py` instead of `python3`.
 ```bash
 python3 scripts/locales.py                                  # OK for every language
 python3 scripts/build_app.py example/Study/course.json      # starts with OK
-python3 scripts/open_app.py example/Study/course.json       # opens it in a browser
+python3 scripts/test_app.py example/Study/course.json       # uses the whole app in a hidden browser, ends with OK
+python3 scripts/open_app.py example/Study/course.json       # opens it, to look at it yourself
 ```
 
-GitHub repeats the first two on Linux, macOS and Windows for each pull request.
+GitHub repeats the first three on Linux, macOS and Windows for each pull request.
 
 ## Rules
 
@@ -48,3 +50,4 @@ GitHub repeats the first two on Linux, macOS and Windows for each pull request.
 | The app itself | `assets/app.js` and `assets/app.css`. `build_app.py` puts them inside `app.html` |
 | The data format | `references/format.md` and the checks in `scripts/build_app.py`, together |
 | Reading course files | `scripts/inventory.py` |
+| What is tested | `tests/app.js`. If you add a feature, add its check |
