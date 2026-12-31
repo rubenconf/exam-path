@@ -6,9 +6,80 @@ A free [Claude Code](https://claude.com/claude-code) skill for any subject, in a
 
 ![Four interactive scenes: a charge spiralling in a magnetic field, the field of two charges, two waves adding up and the field of a magnet](docs/scenes.gif)
 
-## Try it in 2 minutes
+## Use it with Claude
 
-No Claude needed: this opens a made-up physics course in your browser. You need Git and Python 3.9 or later.
+You need [Claude Code](https://claude.com/claude-code). You do not write any code: you talk to it.
+
+**1. Install the skill.** With Node.js, on any system:
+
+```bash
+npx skills add rubenconf/study -g -a claude-code
+```
+
+Or with Git, in PowerShell, macOS or Linux:
+
+```bash
+git clone https://github.com/rubenconf/study.git "$HOME/.claude/skills/study"
+```
+
+**2. Put your course in a folder**: syllabus, slides, problem sets and past exams. Open Claude Code there:
+
+```bash
+cd path/to/your/course
+claude
+```
+
+**3. Type `/study`.** Claude reads the folder, asks for what is missing (exam date, grades, hours a day) and builds the app.
+
+**4. Then just ask**, in your language:
+
+| You want to | Say something like |
+| --- | --- |
+| Start or continue | "What do I do today?" |
+| Open the app | "Open the app" |
+| See an idea | "I don't get this. Show me why it happens" |
+| See your own case | "Draw this exam question step by step" |
+| Practise | "More exercises like this one" |
+| Have an answer checked | Paste it in the chat |
+| Change the plan | "I only have 5 days left" |
+
+Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install poppler` (macOS) or `sudo apt install poppler-utils` (Debian, Ubuntu). Without it, Claude reads the PDFs directly.
+
+> **Privacy.** The app is an HTML file that works offline, and your progress stays in your browser. Claude does read your course files to prepare the material. Do not publish your teachers' slides or exams, or an app made from them.
+
+## What you get
+
+**A path to the exam.** It works out the grade you need and what comes up most in past exams, and puts the topics in order. Each one goes: understand, quiz, practise, exam level.
+
+![The guided path, with the progress of each topic](docs/guide.png)
+
+**Ideas you can move.** Something to look at first, then a short explanation and its formula.
+
+![An idea about electric charges, with a 3D scene and its formula](docs/step.png)
+
+**Code you can watch.** For programming courses, a loop moves over its matrix and shows what each step needs, who has it and who waits. Cache lines travel between the nodes of a machine. Each drawing has a guided explanation, examples and exercises.
+
+![A loop over a matrix shared by four workers: one computes with its copy of a row while the others wait](docs/code.png)
+
+![A cache line travelling between the nodes of a NUMA machine](docs/caches.png)
+
+**Short videos** for the hard ideas, with subtitles, and with voice if your browser has one.
+
+![A video about friction: the slope rises while the narration explains it](docs/video.png)
+
+**The whole course in 3D.** Every idea and exercise, and how they connect.
+
+![3D map of the course](docs/map.png)
+
+**Advice with a reason.** It looks for the misunderstanding behind your wrong answers, tells you why it does not work and which answers gave it away, and starts with the root. If its own explanation is not enough, it suggests one outside video, article or simulation.
+
+Also: drills with new numbers every time, a timed mock exam, a grade calculator and a list of your mistakes.
+
+**In your language.** The interface comes in English, Spanish and Catalan. For others, Claude translates it the first time.
+
+## See an example without Claude
+
+This opens a made-up physics course in your browser. You need Git and Python 3.9 or later.
 
 **macOS and Linux**
 
@@ -29,54 +100,6 @@ py scripts/open_app.py example/Study/course.json
 ```
 
 If `py` is not found, try `python`. If the browser does not open, open `example/Study/Open app.html` yourself.
-
-## Use it with your course
-
-**1. Install the skill** (you need Claude Code). With Node.js, on any system:
-
-```bash
-npx skills add rubenconf/study -g -a claude-code
-```
-
-Or with Git, in PowerShell, macOS or Linux:
-
-```bash
-git clone https://github.com/rubenconf/study.git "$HOME/.claude/skills/study"
-```
-
-**2. Open Claude Code in your course folder**, with your syllabus, slides, problem sets and past exams, and type:
-
-```
-/study
-```
-
-**3. Ask.** "Open the app", "more exercises like this one", "show me why this happens", or paste an answer to have it checked.
-
-Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install poppler` (macOS) or `sudo apt install poppler-utils` (Debian, Ubuntu). Without it, Claude reads the PDFs directly.
-
-> **Privacy.** The app is an HTML file that works offline, and your progress stays in your browser. Claude does read your course files to prepare the material. Do not publish your teachers' slides or exams, or an app made from them.
-
-## What you get
-
-**A path to the exam.** It works out the grade you need and what comes up most in past exams, and puts the topics in order. Each one goes: understand, quiz, practise, exam level.
-
-![The guided path, with the progress of each topic](docs/guide.png)
-
-**Ideas you can move.** Something to look at first, then a short explanation and its formula.
-
-![An idea about electric charges, with a 3D scene and its formula](docs/step.png)
-
-**Short videos** for the hard ideas, with subtitles, and with voice if your browser has one.
-
-![A video about friction: the slope rises while the narration explains it](docs/video.png)
-
-**The whole course in 3D.** Every idea and exercise, and how they connect.
-
-![3D map of the course](docs/map.png)
-
-Also: drills with new numbers every time, a timed mock exam, a grade calculator and a list of your mistakes.
-
-**In your language.** The interface comes in English, Spanish and Catalan. For others, Claude translates it the first time.
 
 ## Before you trust it
 

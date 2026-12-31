@@ -11,7 +11,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python: ["3.9", "3.x"]
+        python: ["3.x"]
+        include:          # oldest supported version, where GitHub still offers it
+          - {os: ubuntu-24.04, python: "3.9"}
+          - {os: windows-latest, python: "3.9"}
     runs-on: ${{ matrix.os }}
     defaults:
       run:

@@ -323,7 +323,8 @@
      "mistakes": [
       {
        "when": "k",
-       "say": "You forgot the square."
+       "say": "You forgot the square.",
+       "confusion": "m-square"
       }
      ]
     }
@@ -1368,13 +1369,18 @@
     "only downwards"
    ],
    "correct": 0,
-   "explain": "Gravity has stopped the upward part. Nothing has touched the sideways part."
+   "explain": "Gravity has stopped the upward part. Nothing has touched the sideways part.",
+   "wrong": {
+    "1": "m-top",
+    "2": "m-top"
+   }
   },
   {
    "id": "t3",
    "topic": "gra",
    "text": "At three times the distance, gravity is [[9|nine]] times weaker.",
-   "explain": "3 squared is 9."
+   "explain": "3 squared is 9.",
+   "confusion": "m-square"
   },
   {
    "id": "t4",
@@ -1385,7 +1391,10 @@
     "of opposite signs"
    ],
    "correct": 0,
-   "explain": "Lines that join show attraction. Lines that avoid each other show repulsion."
+   "explain": "Lines that join show attraction. Lines that avoid each other show repulsion.",
+   "wrong": {
+    "1": "m-signs"
+   }
   },
   {
    "id": "t5",
@@ -1527,6 +1536,44 @@
      "show": "$$ \\tan\\theta > \\mu $$"
     }
    ]
+  }
+ ],
+ "resources": [
+  {
+   "id": "r-charges",
+   "confusion": "m-signs",
+   "title": "Charges and Fields",
+   "author": "PhET, University of Colorado Boulder",
+   "url": "https://phet.colorado.edu/en/simulations/charges-and-fields",
+   "minutes": 5,
+   "why": "Place your own charges and see how the field changes at each point.",
+   "kind": "interactive",
+   "lang": "en",
+   "checked": "2026-12-31"
+  }
+ ],
+ "confusions": [
+  {
+   "id": "m-top",
+   "topic": "for",
+   "name": "You think a ball stops at the top",
+   "why": "Gravity only pulls **down**, so it only takes away the upward speed. Nothing pushes sideways, so the sideways speed never changes.",
+   "idea": "throw"
+  },
+  {
+   "id": "m-signs",
+   "topic": "ele",
+   "name": "You mix up attraction and repulsion",
+   "why": "Lines run from positive to negative. If they **join** the charges, those attract. If they **avoid** each other, those repel.",
+   "idea": "charges"
+  },
+  {
+   "id": "m-square",
+   "topic": "gra",
+   "name": "You forget the square",
+   "why": "The pull spreads over a whole sphere. Twice as far, the sphere is **four** times bigger, so each point gets a quarter.",
+   "idea": "inverse",
+   "check": "d-square"
   }
  ]
 }

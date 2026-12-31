@@ -57,12 +57,14 @@ The goal is that the student **sees why**, and then the formal theory feels obvi
 | Things that happen in time or in parallel | widget `timeline` |
 | Tables, maps, distributions | widget `grid` |
 | Protocols, algorithms, cycles, cause and effect | widget `steps` |
-| Cache coherence | widget `coherence` |
+| Loops over vectors or matrices: dependencies, who computes what, what has to be sent | widget `trace`, with the real code |
+| Cache coherence, snooping or NUMA | widget `coherence`, with the exam's situations as `cases` |
 | A comparison, a split, a short chain | a `diagram` block in the note |
 
 - **One idea, one scene, one or two controls.** Choose the control whose change *is* the idea (the launch angle, the sign of the charge), and start it on an interesting case.
 - **Ask in `help`,** do not explain: "When does it start to slide?".
 - **Same colours for the same thing** in every scene of a topic, and names on the arrows.
+- **Let them predict.** Something to touch beats a blank to fill in. `trace` and `coherence` have three parts: a guided explanation (`tour`), examples and exercises. Write the `tour`, use real exam cases, and link the exam parts to their drawing with `see`. In the others, put the question in `help`.
 - **It must be true.** Use the real equations with convenient constants, and check a known case by hand. If you simplify, say so. A pretty scene that is wrong teaches the mistake.
 - Look at each new scene in a browser before handing it over: is it readable at a glance, and does the control change something visible?
 - If a scene would add nothing, do not make one.
@@ -80,6 +82,30 @@ Course PDFs are long and messy. Do not copy them: **reinterpret** them. Read the
 - **Prioritise** by what comes up in exams: say which pages to read, skim or skip. `skip` means a cover, an index, optional material, or something absent from the exams at hand. It is not a promise.
 - **Link** related ideas with `[[id]]`: they are the dotted lines of the 3D map.
 - **Do not invent.** Each idea carries the page it comes from. If you add something that is not in the PDF, say so. Slides that come out nearly empty are drawings: look at them as images.
+
+### Understand before advising
+
+"Study topic 3 again" helps nobody. Useful advice names **what the student believes, why it does not work, and the one thing to do about it**. For that you have to understand the concept yourself first.
+
+For each important idea, before writing questions, work out:
+
+1. **What must be clear before it.** Most mistakes come from an earlier idea.
+2. **What people believe instead,** and why it looks reasonable. Get it from this student's mistakes, the official solutions and what each wrong step would give. "Bad at formulas" is not a confusion; "counts one row instead of all of its rows" is.
+3. **Why it is wrong,** in two sentences that would make them say "ah". A rule to memorise is not a reason.
+4. **How to tell.** Which wrong answer gives it away.
+
+Write these as `confusions` in `course.json` and tag the wrong options, the typical mistakes in drills and the ones seen in the chat (`references/format.md`). A handful per topic, for what the exam asks. The app then shows a single piece of advice, with the reason and the answers it is based on, and puts the root first.
+
+- **One wrong answer proves little.** It may be a slip. When two explanations fit, ask the short question that tells them apart.
+- **Say what you base it on,** and say "it looks like" while you are not sure.
+- Do not tag an option if picking it does not point to that confusion.
+
+**Outside links are the last resort.** The app shows one only when the student has seen its explanation and then missed the same thing again. Look for a video, article or simulation that attacks **that confusion**, not the topic:
+
+- One per confusion, 15 minutes at most, with the exact part to watch. None is better than a mediocre one.
+- Open it before you recommend it: read the text or transcript, or look at the preview images. A title proves nothing. Put any difference with the course's notation in `note`. If you could not check it, leave it out, and never write an address from memory.
+- Search with generic words: never the student's name, university, course code, grades or text from their files.
+- No pirated books, no leaked exams, nothing behind a payment or a sign-up.
 
 ### Where things come from
 
@@ -138,13 +164,13 @@ Read `Study/Progress.md` (or the progress file there is) and what you need from 
 ## Check an answer
 
 1. A mark, on the scale their course uses. What is right goes first.
-2. The exact mistake, quoting their words. Look for the cause, not just the symptom.
+2. The exact mistake, quoting their words, and the confusion behind it: what they seem to believe and why it does not work. If it is a new one, add it to `confusions`.
 3. What was missing for full marks in the exam.
 4. Let them try that point again.
 
 Accept equivalent answers even if they differ from the official one, and never pass a wrong one to be kind.
 
-Write each mistake in the progress file: date, topic, mistake, right rule and status. Pending ones open the next session. When closing, write the exact point to resume from, so that another tutor could continue.
+Add the mistake to `mistakes` with its `confusion`, so the app advises the same as you. Write it in the progress file too: date, topic, mistake, right rule and status. Pending ones open the next session. When closing, write the exact point to resume from, so that another tutor could continue.
 
 ## Limits
 

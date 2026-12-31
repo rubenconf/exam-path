@@ -167,7 +167,18 @@ def validate(c, root):
     for t in c.get("theory", []):
         if not t.get("text"): bad.append(f"theory {t['id']}: its note is missing in notes/")
         if t.get("topic") not in topics: bad.append(f"theory {t['id']}: unknown topic")
-        if t.get("widget"): check(f"widget {t['id']}", lambda: widget(t["widget"]))
+        for k in ("lead", "widget"):
+            if t.get(k): check(f"{k} {t['id']}", lambda: widget(t[k]))
+    drawings = {(t["id"], k): t[k] for t in c.get("theory", []) for k in ("lead", "widget") if t.get(k)}
+    for x in c.get("exercises", []):
+        for a in x.get("parts", []):
+            if not a.get("see"): continue
+            def see():
+                q = a["see"]; w = drawings.get((q["card"], "lead" if q.get("lead") else "widget"))
+                if not w: raise ValueError(f"card {q['card']!r} has no such drawing")
+                if "case" in q and not 0 <= q["case"] < len(w.get("cases", [])): raise ValueError(f"no case {q['case']}")
+                if "set" in q: settings(w, [{"say": "", "set": q["set"]}])
+            check(f"exercise {x['id']}, part {a['id']}, see", see)
     known = theory | ideas
     for t in c["topics"]:
         if not t.get("summary"): continue
@@ -202,9 +213,68 @@ def validate(c, root):
                 if len(set(q["options"])) < len(q["options"]): raise ValueError("repeated options")
             elif not re.search(r"\[\[.+?\]\]", q["text"]): raise ValueError("no [[blanks]]")
         check(f"test {q.get('id')}", test)
+    check("confusions", lambda: confusions(c, topics, ideas, ids))
+    check("resources", lambda: resources(c))
     repeated("video", [x["id"] for x in c.get("videos", [])])
     for x in c.get("videos", []): check(f"video {x.get('id')}", lambda: video(x, c, topics, ideas))
     return bad
+
+def confusions(c, topics, ideas, exercises):
+    """A confusion is what the student believes, and why it does not work. Answers point to it."""
+    l = {x["id"]: x for x in c.get("confusions", [])}
+    if len(l) < len(c.get("confusions", [])): raise ValueError("repeated id")
+    for i, x in l.items():
+        def bad(t): raise ValueError(f"{i}: {t}")
+        for k in ("topic", "name", "why", "idea"):
+            if not x.get(k): bad(f"{k!r} is missing")
+        if x["topic"] not in topics: bad(f"unknown topic {x['topic']!r}")
+        if x["idea"] not in ideas: bad(f"unknown idea {x['idea']!r}")
+        if x.get("check") and x["check"] not in exercises: bad(f"unknown exercise {x['check']!r}")
+        if x.get("first") and x["first"] not in l: bad(f"unknown confusion {x['first']!r}")
+        if len(x["name"]) > 90: bad("'name' is longer than 90 characters")
+        if len(x["why"]) > 260: bad("'why' is longer than 260 characters")
+        seen, y = set(), i
+        while y:
+            if y in seen: bad("'first' goes round in a circle")
+            seen.add(y); y = l[y].get("first") if y in l else None
+    used = set()
+    def tag(where, v):
+        if v is None: return
+        if v not in l: raise ValueError(f"{where}: unknown confusion {v!r}")
+        used.add(v)
+    def options(where, x):
+        for k, v in x.get("wrong", {}).items():
+            if not k.isdigit() or int(k) >= len(x["options"]) or int(k) == x["correct"]: raise ValueError(f"{where}: 'wrong' names option {k!r}, which is not a wrong one")
+            tag(where, v)
+    for q in c.get("tests", []): tag(q["id"], q.get("confusion")); options(q["id"], q)
+    for m in c.get("mistakes", []): tag(m["mistake"], m.get("confusion"))
+    for p in c.get("drills", []):
+        for f in p["fields"]:
+            options(p["id"], f)
+            for m in f.get("mistakes", []): tag(p["id"], m.get("confusion"))
+    for t in c.get("theory", []):
+        for k in ("lead", "widget"): tag(t["id"], (t.get(k) or {}).get("confusion"))
+    for i in l:
+        if i not in used: raise ValueError(f"{i}: no answer points to it, so it can never be detected")
+
+def resources(c):
+    """One link per confusion, and only as a last resort: links must never become a list to work through."""
+    known = {x["id"] for x in c.get("confusions", [])}
+    l = c.get("resources", [])
+    for r in l:
+        def bad(t): raise ValueError(f"{r.get('id')}: {t}")
+        for k in ("id", "confusion", "title", "url", "kind", "lang", "minutes", "author", "why", "checked"):
+            if not r.get(k): bad(f"{k!r} is missing")
+        if r["confusion"] not in known: bad(f"unknown confusion {r['confusion']!r}")
+        if not re.fullmatch(r"https://[^\s\"'<>]+", r["url"]): bad("the address must start with https://")
+        if r["kind"] not in ("video", "article", "interactive"): bad("kind must be video, article or interactive")
+        if r["minutes"] > 15: bad("over 15 minutes: choose a 'part', and count only its minutes")
+        if len(r["why"]) > 160: bad("'why' is longer than 160 characters")
+        date.fromisoformat(r["checked"])
+    for k in ("id", "confusion"):
+        v = [r[k] for r in l]
+        for x in sorted(set(v)):
+            if v.count(x) > 1: raise ValueError(f"{v.count(x)} with the {k} {x!r}: keep the best")
 
 def video(x, c, topics, ideas):
     x["title"]
@@ -268,6 +338,46 @@ def scene(e):
             for k in ("color", "r", "tilt", "only", "until", "repeat"):
                 if k in m: calc(m[k], w)
 
+def settings(e, steps):
+    """The steps of an explanation only use controls and values that exist."""
+    controls = {k["id"]: k for k in e.get("controls", [])}
+    for x in steps:
+        x["say"]
+        for k, v in x.get("set", {}).items():
+            if k not in controls or not any(abs(v - o) < 1e-9 for o in choices(controls[k])): raise ValueError(f"tour: {k} cannot be {v}")
+
+def trace(e):
+    arrays = {a["id"]: a for a in e["arrays"]}
+    if e.get("line") and e["line"] > len(e["code"].split("\n")): raise ValueError("'line' is past the end of the code")
+    settings(e, e.get("tour", []))
+    for _ in range(40):
+        v = {k["id"]: random.choice(choices(k)) for k in e.get("controls", [])}
+        for k, x in e.get("calc", {}).items(): v[k] = calc(x, v)
+        P, n = calc(e["workers"], v), 0
+        if not 1 <= P <= 8: raise ValueError(f"{P} workers: from 1 to 8")
+        size = {i: (calc(a.get("rows", "1"), v), calc(a["cols"], v)) for i, a in arrays.items()}
+        if sum(r * k for r, k in size.values()) > 400: raise ValueError("over 400 cells: use a smaller case")
+        for i, (r, k) in size.items():
+            for a in range(int(r)):
+                for b in range(int(k)):
+                    calc(arrays[i].get("init", "1"), {**v, "r": a, "c": b})
+                    if not 0 <= calc(arrays[i]["owner"], {**v, "r": a, "c": b}) < P: raise ValueError(f"{i}[{a}][{b}]: its owner is not a worker")
+        calc(e.get("time", "1"), v); calc(e.get("message", "0"), {**v, "r": 0, "c": 0}); calc(e.get("message_time", "1"), {**v, "m": 1})
+        def nest(k, y):
+            nonlocal n
+            if k == len(e["loops"]):
+                n += 1
+                if e.get("value"): calc(e["value"], {**y, **{f"v{j}": 1 for j in range(len(e["reads"]))}})
+                w = e["write"]; r, q = calc(w.get("row", "0"), y), calc(w["col"], y)
+                if not (0 <= r < size[w["array"]][0] and 0 <= q < size[w["array"]][1]): raise ValueError(f"it writes outside {w['array']}: [{r}][{q}]")
+                for x in e["reads"]: size[x["array"]], calc(x.get("row", "0"), y), calc(x["col"], y)
+                return
+            l = e["loops"][k]; i, end, step = calc(l["from"], y), calc(l["to"], y), calc(l.get("step", "1"), y)
+            if step <= 0: raise ValueError("a loop never ends")
+            while i < end: nest(k + 1, {**y, l["var"]: i}); i += step
+        nest(0, v)
+        if not n: raise ValueError("the loops do nothing")
+
 def widget(e):
     if e["type"] == "steps":
         n = {x["id"] for x in e["nodes"]}
@@ -279,7 +389,16 @@ def widget(e):
     if e["type"] == "coherence":
         if e["mode"] not in ("bus", "numa") or not 1 <= e["cores"] <= 8: raise ValueError("bad mode or cores")
         if e["mode"] == "numa" and not (2 <= e["nodes"] <= 8 and 0 <= e.get("home", 0) < e["nodes"]): raise ValueError("bad nodes or home")
+        n = e["cores"] * (e["nodes"] if e["mode"] == "numa" else 1)
+        for x in e.get("cases", []): x["name"], x["ask"], x["run"]
+        for x in e.get("tour", []): x["say"]
+        for x in e.get("cases", []) + e.get("tour", []):
+            label = repr(x.get("name", x.get("say")))
+            if not 0 <= x.get("home", 0) < e.get("nodes", 1): raise ValueError(f"{label}: bad home")
+            for q in x.get("before", []) + ([x["run"]] if "run" in x else []):
+                if not re.fullmatch(r"\d+[rw]", q) or int(q[:-1]) >= n: raise ValueError(f"{label}: bad access {q!r}")
         return
+    if e["type"] == "trace": return trace(e)
     if e["type"] == "scene": return scene(e)
     if e["type"] not in ("timeline", "grid"): raise ValueError(f"unknown type {e['type']!r}")
     for _ in range(60):
@@ -319,7 +438,7 @@ def build(c, origin):
     signal.write_text(f'window.APP_VERSION="{v}";' + (goto.group(0) if goto else ""), "utf-8")
     count = lambda k: len(c.get(k, []))
     print(f"OK: {target}\n{count('exercises')} exercises, {count('drills')} drills, {count('plan')} days, "
-          f"{sum(len(t.get('summary', {}).get('ideas', [])) for t in c['topics'])} ideas, {count('theory')} cards, {count('tests')} questions, {count('videos')} videos")
+          f"{sum(len(t.get('summary', {}).get('ideas', [])) for t in c['topics'])} ideas, {count('theory')} cards, {count('tests')} questions, {count('videos')} videos, {count('confusions')} confusions, {count('resources')} links")
     missing = [] if c["lang"].split("-")[0] == "en" else [t for t in app_texts() if t not in c["ui"]]
     if missing: print(f"{len(missing)} interface texts have no '{c['lang']}' translation and show in English. List them with: locales.py {c['lang']}")
 

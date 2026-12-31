@@ -3,8 +3,9 @@
 - [course.json](#coursejson)
 - [Notes](#notes)
 - [Cards and questions](#cards-and-questions)
-- [Widgets](#widgets): `scene`, `timeline`, `grid`, `steps`, `coherence`
+- [Widgets](#widgets): `scene`, `timeline`, `grid`, `steps`, `trace`, `coherence`
 - [Videos](#videos)
+- [Confusions and advice](#confusions-and-advice)
 - [Expressions](#expressions)
 
 Keys and special values are always in English; the texts are in the student's language. `example/` is a complete course to copy from.
@@ -68,6 +69,7 @@ Texts allow `**bold**`, `` `code` ``, `- ` lists, `$formulas$` and code blocks. 
 - `value: null` is an unknown grade, and `assumed` only the starting value of the calculator. Formulas run in order, so each can use the previous ones. Write conditions with `cond(...)`.
 - `vars`: the app picks one value from each list. Choose values that give clean results by hand.
 - `mistakes` of a field is the most valuable part: write the result each typical confusion would give, so the app can name it.
+- `see` in a part (optional) opens a drawing with that situation, once the student has written something: `{"card": "numa-machine", "case": 1}`, or `{"card": "rows", "lead": true, "set": {"P": 4}}`.
 - `type`: `exam` or `collection`. An exercise without `parts` opens the PDF and leaves a box for the answer.
 - `has_solution`: warns that the PDF shows the solution next to the statement. `origin` of a solution: `official` or `own`.
 - `status` of a mistake: `pending` or `solved`.
@@ -143,7 +145,7 @@ P1 | . 6 | compute 4
 
 ## Widgets
 
-All of them take `title` and `help`. All but `steps` and `coherence` take:
+All of them take `title` and `help`. A card can show a second one above its `widget`, in `lead`. All but `steps` and `coherence` take these (`trace` has no `values`):
 
 - `controls`: sliders `{"id": "a", "name": "Angle", "min": 0, "max": 90, "step": 5, "value": 45}` or choices `{"id": "m", "name": "Case", "options": ["One", "Two"], "value": 0}`, whose value is the position of the option.
 - `calc`: names computed in order from the controls, to use in any expression.
@@ -222,13 +224,45 @@ Boxes and lines that change step by step. `values` carry over from one step to t
  "steps": [{"text": "What happens", "active": ["a", "b"], "values": {"a": "beats"}}]}
 ```
 
-### `coherence`
+### `trace`
 
-Simulator of one cache line: press Read or Write on a core and see states, messages and directory. `bus` is snooping with MSI (MESI optional); `numa` adds a directory with states U, S and M.
+Square matrices with their numbers, visited by real code step by step, and next to them the workers and the messages between them. It works out by itself which values were computed earlier in the same loops, which belong to another worker, when they are sent and who waits. It has three parts: **Theory** (your `tour`), **Example** (free, with the controls) and **Exercise**, which asks which cells an iteration reads and explains each one.
 
 ```json
-{"type": "coherence", "mode": "numa", "nodes": 4, "cores": 2, "home": 0, "title": "..."}
+{"type": "trace", "title": "Row by row", "help": "When can P1 start?",
+ "code": "for (int i = 1; i < n; i++)\n    for (int j = 0; j < n; j++)\n        A[i][j] = A[i][j] + A[i-1][j];", "line": 3,
+ "controls": [{"id": "P", "name": "Workers", "min": 1, "max": 4, "value": 2}],
+ "calc": {"n": "8"}, "workers": "P",
+ "arrays": [{"id": "A", "name": "A", "rows": "n", "cols": "n", "owner": "min(P-1, floor(r/ceil(n/P)))"}],
+ "loops": [{"var": "i", "from": "1", "to": "n"}, {"var": "j", "from": "0", "to": "n"}],
+ "reads": [{"array": "A", "row": "i", "col": "j"}, {"array": "A", "row": "i-1", "col": "j"}],
+ "write": {"array": "A", "row": "i", "col": "j"},
+ "value": "v0+v1", "formula": "{0} + {1}",
+ "time": "1", "message": "0", "message_time": "3+m",
+ "tour": [{"t": 0, "say": "Each colour belongs to **one worker**."}, {"t": 5, "say": "P1 needs a row that P0 has."}, {"t": 60, "set": {"P": 4}, "say": "With four, the wait is longer."}]}
 ```
+
+- `code` is what the student reads, with `line` highlighted. The app does not run it: `loops`, `reads` and `write` have to say the same. `to` is not included, and `step` is optional.
+- `owner` gives the worker of each cell, in terms of `r` and `c`. Whoever owns the cell that is written computes it.
+- `value` computes the new number from what it has read (`v0`, `v1`... in the order of `reads`) and `formula` shows that sum. A read outside the matrix counts as 0. `init` in an array gives its first numbers, from `r` and `c`.
+- `tour` is the explanation: each step says one thing and plays until the time `t`, with the controls in `set`. 4 to 6 steps; look at each one and check it shows what it says.
+- `message` groups the cells sent between two workers: `"0"` sends all of them together and `"floor(c/4)"` in blocks of 4 columns. `message_time` can use `m`, the cells it carries.
+- A worker receives one message at a time, and does not compute while it sends. Data from before the loop is sent at the start.
+- Leave `rows` out for a vector. 400 cells at most; 8 by 8 reads best. Check the final time against a formula you trust.
+
+### `coherence`
+
+A machine in 3D with one cache line in it: the messages, the line travelling, the states and the directory. Every copy carries its value, so it is clear when memory is left with an old one. `bus` is snooping with MSI (MESI optional); `numa` adds a directory with states U, S and M. Its parts are **Theory** (`tour`), **Examples** (`cases`), **Exercise** (who has the good value and how things end up) and **Try it yourself**.
+
+```json
+{"type": "coherence", "mode": "numa", "nodes": 4, "cores": 2, "home": 0, "title": "...",
+ "tour": [{"say": "Core 2 reads. **Memory** gives it the value.", "run": "2r"}, {"before": ["2r"], "run": "5w", "say": "Core 5 writes: the other copy is **invalidated**."}],
+ "cases": [{"name": "Exam, question 3b", "home": 1, "before": ["2w"], "run": "3r", "ask": "Cache 2 has it in M and core 3 wants to read. Who has the good value?"}]}
+```
+
+- `before` are the accesses already done (`2w`: core 2 writes; `2r`: reads) and `run` is the one that is played. `home` is the node where the line lives.
+- In `cases` the student sees the question first and plays it after thinking. Use real exam questions.
+- `confusion` (optional) is the one its questions point to.
 
 ## Videos
 
@@ -249,6 +283,49 @@ Short explanations of 30 to 60 seconds that play inside the app: a voice and sub
 - `set` puts controls at a value when the shot starts. `to` moves them there little by little. On a scene with a `body`, changing a control starts the movement again, so use `set`.
 - `step` goes to that step of a `steps` widget, counting from 1. `press` presses buttons of a `coherence` widget: `"2w"` is core 2 writes, `"0r"` is core 0 reads. Leave 7 seconds for each.
 - The voice is the one in the student's system or browser. Without one there are still subtitles. Voices that use the internet are marked, and never chosen by default.
+
+## Confusions and advice
+
+A confusion is something the student believes, with the reason it does not work. Wrong answers point to it, and "My path" shows the one that matters most.
+
+```json
+{"confusions": [
+  {"id": "m-square", "topic": "gra", "idea": "inverse", "check": "d-square",
+   "name": "You forget the square",
+   "why": "The pull spreads over a whole sphere. Twice as far, the sphere is **four** times bigger, so each point gets a quarter."}
+]}
+```
+
+- `name` (90 characters) says what they do or believe, talking to them. `why` (260) is the reason, not the rule.
+- `idea` is what "See why" opens. `check` (optional) is the drill or exercise that proves it is solved.
+- `first` (optional) is the confusion this one comes from. If both show up, that one goes first.
+
+Where to point to it, using its `id`. Every confusion needs at least one:
+
+| Place | How |
+| --- | --- |
+| Options of a test or a drill field | `"wrong": {"1": "m-square"}`: the number is the position of the wrong option, from 0 |
+| Fill-in-the-blank test | `"confusion": "m-square"` |
+| Typical mistake of a drill field | `{"when": "k", "say": "...", "confusion": "m-square"}` |
+| `mistakes`, seen in the chat | `"confusion": "m-square"` |
+
+Each wrong answer in the app counts one, and each pending mistake from the chat counts two. The advice appears from two on. Right answers to the same questions bring it down.
+
+`resources` holds one outside link per confusion. It only shows up if the student opened "See why" and then missed it again.
+
+```json
+{"resources": [
+  {"id": "r-charges", "confusion": "m-signs", "kind": "interactive", "lang": "en", "minutes": 5,
+   "title": "Charges and Fields", "author": "PhET, University of Colorado Boulder",
+   "url": "https://phet.colorado.edu/en/simulations/charges-and-fields",
+   "why": "Place your own charges and see how the field changes at each point.",
+   "checked": "2030-05-20"}
+]}
+```
+
+- `kind` is `video`, `article` or `interactive`. `why` says what it makes clear, in 160 characters. `note` (optional) warns of another notation.
+- `part` (optional) is the piece worth seeing, such as `"4:25-5:50"`. Make the address start there (`&t=265s` on YouTube), and count only those `minutes`: 15 at most.
+- `checked` is the day someone last opened it and saw that it is right.
 
 ## Expressions
 

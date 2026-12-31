@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from build_app import build, load, validate
 
 KEY = {"plan": "day", "mistakes": "mistake"}
-LISTS = {"topics", "theory", "tests", "exercises", "drills", "plan", "mistakes", "videos"}
+LISTS = {"topics", "theory", "tests", "exercises", "drills", "plan", "mistakes", "videos", "confusions", "resources"}
 
 def merge(a, b):
     for k, v in b.items():
