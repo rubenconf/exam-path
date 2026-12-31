@@ -1,5 +1,7 @@
 __pycache__/
 .version.js
+.live.js
+activity.jsonl
 example*/Study/*.html
 # Personal notes and grades are never uploaded
 /Study/

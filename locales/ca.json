@@ -265,7 +265,6 @@
  "{0} days left": "Queden {0} dies",
  "{0} is computed by {1}, at time {2}.": "{0} la calcula {1}, en el temps {2}.",
  "{0} is going to compute {1}. Touch the other cells it reads.": "{0} calcularà {1}. Toca les altres cel·les que llegeix.",
- "{0} is not read here.": "{0} no es llegeix aquí.",
  "{0} min": "{0} min",
  "{0} minutes, without notes, on paper or here.": "{0} minuts, sense apunts, en paper o aquí.",
  "{0} of {1}": "{0} de {1}",
@@ -308,5 +307,11 @@
  "it has the data": "té la dada",
  "it is still waiting for it": "encara l'espera",
  "Examples": "Exemples",
- "Now, an example": "Ara, un exemple"
+ "Now, an example": "Ara, un exemple",
+ "Claude can see what you do here. It is saved only on this computer.": "Claude pot veure què fas aquí. Es desa només en aquest ordinador.",
+ "Put {0} in the code. It reads:": "Posa {0} al codi. Llegeix:",
+ "It is the cell itself, with its old value.": "És la mateixa casella, amb el valor vell.",
+ "It belongs to {0} itself.": "És del mateix {0}.",
+ "It belongs to {0}, so it has to be sent.": "És de {0}: l'hi ha d'enviar.",
+ "The code does not read it in this step.": "El codi no la llegeix en aquest pas."
 }

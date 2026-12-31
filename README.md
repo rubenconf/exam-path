@@ -45,7 +45,7 @@ claude
 
 Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install poppler` (macOS) or `sudo apt install poppler-utils` (Debian, Ubuntu). Without it, Claude reads the PDFs directly.
 
-> **Privacy.** The app is an HTML file that works offline, and your progress stays in your browser. Claude does read your course files to prepare the material. Do not publish your teachers' slides or exams, or an app made from them.
+> **Privacy.** The app is an HTML file that works offline, and your progress stays in your browser. While you study, it also notes your answers in a file on your computer, so Claude can see where you got stuck without copying anything. Tell Claude to turn that off if you prefer. Claude does read your course files to prepare the material. Do not publish your teachers' slides or exams, or an app made from them.
 
 ## What you get
 

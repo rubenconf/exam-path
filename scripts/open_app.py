@@ -11,6 +11,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).parent))
 from build_app import app_file, build, load, validate
+from activity import start
 
 SCREENS = ("guide", "map", "plan", "theory", "quiz", "practice", "exam", "video", "mock", "mistakes", "grade")
 
@@ -26,6 +27,7 @@ def main():
         bad = validate(c, origin.parent.parent)
         if bad: sys.exit("Some changed files have errors:\n- " + "\n- ".join(bad))
         build(c, origin)
+    start(origin)
     routes = {}
     for t in c["topics"]:
         routes[t["id"]] = f"step/{t['id']}/0"

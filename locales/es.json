@@ -265,7 +265,6 @@
  "{0} days left": "Quedan {0} días",
  "{0} is computed by {1}, at time {2}.": "{0} la calcula {1}, en el tiempo {2}.",
  "{0} is going to compute {1}. Touch the other cells it reads.": "{0} va a calcular {1}. Toca las otras celdas que lee.",
- "{0} is not read here.": "{0} no se lee aquí.",
  "{0} min": "{0} min",
  "{0} minutes, without notes, on paper or here.": "{0} minutos, sin apuntes, en papel o aquí.",
  "{0} of {1}": "{0} de {1}",
@@ -308,5 +307,11 @@
  "it has the data": "tiene el dato",
  "it is still waiting for it": "todavía lo espera",
  "Examples": "Ejemplos",
- "Now, an example": "Ahora, un ejemplo"
+ "Now, an example": "Ahora, un ejemplo",
+ "Claude can see what you do here. It is saved only on this computer.": "Claude puede ver lo que haces aquí. Se guarda solo en este ordenador.",
+ "Put {0} in the code. It reads:": "Pon {0} en el código. Lee:",
+ "It is the cell itself, with its old value.": "Es la propia casilla, con su valor viejo.",
+ "It belongs to {0} itself.": "Es del propio {0}.",
+ "It belongs to {0}, so it has to be sent.": "Es de {0}: se la tiene que enviar.",
+ "The code does not read it in this step.": "El código no la lee en este paso."
 }
