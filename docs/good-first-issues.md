@@ -1,6 +1,6 @@
 # Good first issues
 
-Ten small tasks. The steps for each kind are in [CONTRIBUTING.md](../CONTRIBUTING.md), and times are rough guesses.
+Ten small tasks, ready for an AI agent or a person. Agents: read [AGENTS.md](../AGENTS.md) first. The steps for each kind are in [CONTRIBUTING.md](../CONTRIBUTING.md), and times are rough guesses for a person.
 
 **The check**, for all of them (on Windows, `py` instead of `python3`):
 
@@ -22,7 +22,7 @@ python3 scripts/open_app.py example/Study/course.json
 
 - **Why it helps:** students see the whole app in their language from the first minute.
 - **Files:** create `locales/fr.json`, copied from `locales/es.json`.
-- **Done when:** every text is translated and read by a native or fluent speaker, and long buttons fit in a narrow window.
+- **Done when:** every text is translated, long buttons fit in a narrow window, and the pull request says whether a fluent speaker has read it.
 - **Check:** the check above says `fr: OK`. Then try the example with `"lang": "fr"`, without committing that change.
 - **Effort:** easy, 30-45 min. **Labels:** `good first issue`, `language`
 
@@ -30,7 +30,7 @@ python3 scripts/open_app.py example/Study/course.json
 
 - **Why it helps:** same as French, and its long words are a good test of the layout.
 - **Files:** create `locales/de.json`, copied from `locales/es.json`.
-- **Done when:** every text is translated and read by a native or fluent speaker, and long buttons fit in a narrow window.
+- **Done when:** every text is translated, long buttons fit in a narrow window, and the pull request says whether a fluent speaker has read it.
 - **Check:** the check above says `de: OK`. Then try the example with `"lang": "de"`, without committing that change.
 - **Effort:** easy, 30-45 min. **Labels:** `good first issue`, `language`
 

@@ -1,10 +1,14 @@
 **What changes, and how does it help a student?**
 
-**How did you check it?** System, shell and Python version:
+**Made by:** agent and model, or a person. If an agent, has a person reviewed it?
 
-- [ ] `python3 scripts/locales.py` says `OK` for every language
-- [ ] The example builds and opens, and I looked at what I changed
+**What was run, and on which system?** Paste the output of the checks.
+
+**What could not be checked?**
+
+**For a scene or an explanation:** the case compared with a known result.
+
+- [ ] One change only
+- [ ] `locales.py` and `build_app.py` say `OK`
+- [ ] I looked at the result in a browser, and there is a screenshot if something looks different
 - [ ] Nothing comes from real slides, exams or textbooks, and there are no personal data or grades
-- [ ] If I used AI, I have read and checked the result
-
-A screenshot helps if something looks different. If you want credit, add your line to `CONTRIBUTORS.md`.

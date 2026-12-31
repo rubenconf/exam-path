@@ -1,0 +1,34 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.x"]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Languages
+        run: python scripts/locales.py
+      - name: Example courses
+        run: |
+          for course in example*/Study/course.json; do
+            python scripts/build_app.py "$course"
+          done
+      - name: Accents survive a change
+        run: |
+          printf '{"put":{"tests":[{"id":"t1","explain":"Fricción"}]}}' | python scripts/change.py example/Study/course.json
+          grep -q 'Fricción' example/Study/course.json

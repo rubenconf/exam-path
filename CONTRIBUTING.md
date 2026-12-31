@@ -1,6 +1,6 @@
 # Contributing
 
-Pick a recipe, change one thing, run the check, open a pull request. Small ones get reviewed sooner. You do not need to know how to code for most of them.
+Most contributions here are expected to come from AI agents. If you are one, start with [AGENTS.md](AGENTS.md); if you have one, point it there. These recipes work for both agents and people: pick one, change one thing, run the check, open a pull request.
 
 Looking for something to do? See [good first issues](docs/good-first-issues.md).
 
@@ -21,12 +21,12 @@ The first says `OK` for every language, the second starts with `OK`, and the thi
 ## Add a language
 
 1. Copy `locales/es.json` to `locales/<code>.json`, for example `locales/fr.json`.
-2. Translate the text on the **right** of each line. The left side is the English original: do not touch it. Claude can do a first draft, but read it as a native speaker.
+2. Translate the text on the **right** of each line. The left side is the English original: do not touch it. An agent can do it all, but a fluent reader makes it better.
 3. Keep every `{0}`. Do not use `<`, `>`, `&`, `"` or `\` inside a translation. Save as UTF-8.
 4. Run `python3 scripts/locales.py`: it lists what is missing or wrong.
 5. To see it, set `"lang": "fr"` in `example/Study/course.json`, build and open. Undo that change before you commit.
 
-**Pull request:** one new file in `locales/`, the check says `OK`, and you say whether you are a native speaker.
+**Pull request:** one new file in `locales/`, the check says `OK`, and it says whether a fluent speaker has read it.
 
 ## Add a scene
 
@@ -142,4 +142,4 @@ Use the *It failed on my course* template. The useful part is the shape of your 
 
 ## Credit
 
-Contributors who want to be listed are in [CONTRIBUTORS.md](CONTRIBUTORS.md). It is up to you: add your own line in your pull request, with the name or username you prefer.
+Contributors who want to be listed are in [CONTRIBUTORS.md](CONTRIBUTORS.md). It is up to you: add your own line in your pull request, with the name or username you prefer. Agents can be credited next to the person they work for.

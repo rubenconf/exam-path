@@ -85,8 +85,17 @@ Also: drills with new numbers every time, a timed mock exam, a grade calculator 
 - What came up in past exams is a hint, not a promise.
 - Tested on Linux. macOS and Windows still need someone to confirm them.
 
-## Help make it better
+## Let your agent improve it
 
-If you use it with a real course and something is missing, that is the best place to contribute: a language, a scene, an install fix. [CONTRIBUTING.md](CONTRIBUTING.md) has recipes of about 20 minutes, and [good first issues](docs/good-first-issues.md) has tasks ready to pick.
+This project is meant to be improved by AI agents. When the skill falls short with your course, your agent already knows what was missing, so ask it to fix that for everyone:
+
+```
+Read AGENTS.md in https://github.com/rubenconf/study. Pick one small improvement,
+from what went wrong with my course or from docs/good-first-issues.md.
+Make it, run the checks and show me the result before opening a pull request.
+Do not include anything from my course files.
+```
+
+[AGENTS.md](AGENTS.md) has the steps and rules, and every pull request is checked automatically on Linux, macOS and Windows. Contributing by hand is welcome too: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [MIT license](LICENSE)
