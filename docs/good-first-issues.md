@@ -15,7 +15,7 @@ python3 scripts/open_app.py example/Study/course.json
 
 - **Why it helps:** many students use Windows, and nobody has confirmed these commands there yet.
 - **Files:** `README.md`, only if a command fails.
-- **Done when:** the commands of "Use it with Claude" and "See an example without Claude" have been run in PowerShell, copied from the README, with the Windows, Python and browser versions noted, and any wrong command is corrected. An exercise with accents, added with `scripts/change.py` through Claude Code, shows up right in the app.
+- **Done when:** the commands of "Use it with your AI" and "See an example without an AI" have been run in PowerShell, copied from the README, with the Windows, Python and browser versions noted, and any wrong command is corrected. An exercise with accents, added with `scripts/change.py` through Claude Code, shows up right in the app.
 - **Check:** the README commands themselves.
 - **Effort:** easy, 20 min. **Labels:** `good first issue`, `windows`, `docs`
 
@@ -71,7 +71,7 @@ python3 scripts/open_app.py example/Study/course.json
 
 - **Why it helps:** today the same short note repeats for each PDF, without saying what to do.
 - **Files:** `scripts/inventory.py`.
-- **Done when:** a single line at the end says how many PDFs were not read, how to install the tool on each system, and that Claude can still read them directly.
+- **Done when:** a single line at the end says how many PDFs were not read, how to install the tool on each system, and that the agent may still read them directly.
 - **Check:** run `python3 scripts/inventory.py <folder with a PDF> --out <another folder>` with and without `pdftotext`.
 - **Effort:** easy, 20 min. **Labels:** `good first issue`, `help wanted`
 

@@ -42,7 +42,7 @@ Below, `Study/` is the folder that holds `course.json`. Use the one that exists,
 4. **What comes up.** Open every past exam. For each problem note topic, type and points, and whether it belongs to the exam this student will sit. What repeats with most points goes first. Say how many exams this is based on: it is a hint, not a promise.
 5. **Exercises.** Find the ones in the problem sets that resemble exam problems, and say why. Say out loud which ones to skip.
 6. **Show, then tell.** Prepare the ideas (next section), quiz questions, and drills whose numbers change. Start with the student's mistakes and low grades, and make nothing for what they already master.
-7. **Data and app.** Write theory as Markdown notes in `Study/notes/` and the rest in `Study/course.json`, following `references/format.md`. Then run `python3 <skill>/scripts/build_app.py <folder>/Study/course.json`, and fix every error it reports.
+7. **Data and app.** Write theory as Markdown notes in `Study/notes/` and the rest in `Study/course.json`, following `references/format.md`. Then run `python3 <skill>/scripts/build_app.py <folder>/Study/course.json`, and fix every error it reports. If there is a Chrome, Chromium or Edge on the computer, run `python3 <skill>/scripts/test_app.py <folder>/Study/course.json` too: it uses the whole app as a student would and finds what breaks. If there is none, say that you could not test it.
 8. **Hand over.** In a few lines: the grade they need, what to do first and why, and what to do today.
 
 If there is no syllabus or no past exams, say so and work with what there is. A priority without exams behind it is a guess, and must be labelled as one.

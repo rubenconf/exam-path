@@ -139,7 +139,7 @@ P1 | . 6 | compute 4
 }
 ```
 
-- Link theory from exercises, drills and plan tasks with `"theory": ["see-orbit"]`.
+- Link theory from exercises, drills and plan tasks with `"theory": ["see-orbit"]`. It can be a card, an idea or `topic-<id>`.
 - In blanks, separate valid answers with `|`. Case, accents and spaces do not matter.
 - Options are shuffled, so never write "all of the above". Make the wrong ones real confusions.
 
@@ -176,11 +176,11 @@ The world: `x` to the right, `y` away from you, `z` up. `size` is how far you se
 | --- | --- | --- |
 | `field` | Lines that follow a vector field, with moving arrowheads | `vector` in terms of `x`,`y`,`z`; `repeat` lines (60 at most), each from `seed` in terms of `p`; `max`: stop where the field is stronger than this, as next to a charge |
 | `body` | Something that moves by itself | `id`, `start`, `velocity`, `acceleration` in terms of `x`,`y`,`z`,`vx`,`vy`,`vz`; `until`: start again when true; `trail`: points of the path to keep; `r: "0"` hides the ball |
-| `arrow` | A force, a speed, an axis | `from`, and `vector` or `to`; `text`, `width` |
+| `arrow` | A force, a speed, an axis | `from`, and `vector` or `to`; `text`, `width` in pixels (4 if you leave it out) |
 | `ball` | A charge, a planet, an atom | `at`, `r`, `text` |
 | `box` | A block, a magnet, a wire | `at`, `size`, `tilt` (radians, in the `x`-`z` plane) |
 | `face` | A flat polygon: a slope, a frame, a plane | `points`, `alpha` from 0 to 1 |
-| `curve` | A line: a wave, a wire, a function | `at` in terms of `s`, `range` `["from", "to"]`, `n` points, `width` |
+| `curve` | A line: a wave, a wire, a function | `at` in terms of `s`, `range` `["from", "to"]`, `n` points, `width` in pixels (3 if you leave it out) |
 | `surface` | A sheet: a pond, a function of two variables | `z` in terms of `x` and `y`, `range`, `n` cells per side (40 at most) |
 | `text` | A label | `at`, `text` |
 

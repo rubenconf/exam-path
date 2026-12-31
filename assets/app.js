@@ -557,7 +557,7 @@ function statusOf(x) {
 }
 const badge = (e) => `<span class="badge ${e[0]}">${esc(e[1])}</span>`;
 function copyText(t) {
-  const ok = () => toast(tr("Copied. Paste it into Claude")),
+  const ok = () => toast(tr("Copied. Paste it into your AI chat")),
     alt = () => {
       const a = document.createElement("textarea");
       a.value = t;
@@ -758,10 +758,12 @@ function go(h) {
   if (location.hash === "#" + h) render();
   else location.hash = h;
 }
+/* Exercises and the plan can link to a card, an idea or a topic */
+const place = (i) => (IDEAS.some((k) => k.id === i) ? "idea/" : "theory/") + esc(i);
 const titleOf = (i) => note(i)?.title || tr("Summary: {0}", topic(i.slice(6)).name);
 const taskHtml = (d, t, i) => {
   const k = d.day + "|" + t.text;
-  return `<div class="task ${S.tasks[k] ? "h" : ""}"><input type="checkbox" id="t${d.day}-${i}" data-t="${esc(k)}" ${S.tasks[k] ? "checked" : ""}><span><label for="t${d.day}-${i}">${md(t.text).replace(/<\/?p>/g, "")}</label>${t.exercise ? ` <button class="link" data-go="${drill(t.exercise) ? "practice" : "exam"}/${esc(t.exercise)}">${tr("Open")}</button>` : ""}${(t.theory || []).map((x) => `<br><button class="link" data-go="theory/${esc(x)}">${esc(titleOf(x))}</button>`).join("")}</span></div>`;
+  return `<div class="task ${S.tasks[k] ? "h" : ""}"><input type="checkbox" id="t${d.day}-${i}" data-t="${esc(k)}" ${S.tasks[k] ? "checked" : ""}><span><label for="t${d.day}-${i}">${md(t.text).replace(/<\/?p>/g, "")}</label>${t.exercise ? ` <button class="link" data-go="${drill(t.exercise) ? "practice" : "exam"}/${esc(t.exercise)}">${tr("Open")}</button>` : ""}${(t.theory || []).map((x) => `<br><button class="link" data-go="${place(x)}">${esc(titleOf(x))}</button>`).join("")}</span></div>`;
 };
 if (!C.videos?.length) delete SECTIONS.video;
 const V = {
@@ -855,7 +857,7 @@ const V = {
       );
     return `<p><button class="link" data-go="exam">${tr("All exercises")}</button></p><h1>${esc(x.title)}</h1>
  <p class="sec">${esc(topic(x.topic).name)}${x.points ? ", " + tr("{0} points", num(x.points)) : ""}. ${x.file ? `<a href="${esc(fileLink(x.file, x.page))}" target="_blank">${x.page ? tr("Open the PDF (page {0})", x.page) : tr("Open the PDF")}</a>${x.has_solution ? " " + tr("(it shows the solutions: open it afterwards)") : ""}` : ""}</p>
- ${x.why ? `<div class="av ac">${md(x.why)}</div>` : ""}${x.theory?.length ? `<p>${tr("Review first: {0}", x.theory.map((i) => `<button class="link" data-go="theory/${esc(i)}">${esc(C.theory.find((t) => t.id === i).title)}</button>`).join(", "))}</p>` : ""}${x.statement ? `<div class="box">${md(x.statement)}</div>` : ""}
+ ${x.why ? `<div class="av ac">${md(x.why)}</div>` : ""}${x.theory?.length ? `<p>${tr("Review first: {0}", x.theory.map((i) => `<button class="link" data-go="${place(i)}">${esc(titleOf(i))}</button>`).join(", "))}</p>` : ""}${x.statement ? `<div class="box">${md(x.statement)}</div>` : ""}
  ${sections(x)
    .map((a) => {
      const k = x.id + "." + a.id,
@@ -870,8 +872,8 @@ const V = {
    .slice(0, n)
    .map((t, i) => `<div class="av re"><strong>${tr("Hint {0}", i + 1)}</strong>${md(t)}</div>`)
    .join("")}
- <div class="row">${n < p.length ? `<button data-a="hint">${tr("Hint {0} of {1}", n + 1, p.length)}</button>` : ""}${a.solution && !sol ? `<button data-a="sol">${tr("Show solution")}</button>` : ""}<button data-a="copyText">${tr("Copy for Claude to check")}</button></div>
- ${a.see ? `<p style="margin:12px 0 0"><button data-a="see">${SEE.has(k) ? tr("Hide the drawing") : tr("See it in the drawing")}</button></p>${SEE.has(k) ? `<div class="box wid" data-wid="${esc(a.see.card)}${a.see.lead ? ":lead" : ""}" ${a.see.case != null ? `data-case="${a.see.case}"` : ""} ${a.see.set ? `data-set="${esc(JSON.stringify(a.see.set))}"` : ""}></div>` : ""}` : ""}${sol && a.solution ? `<div class="av ok" style="margin-top:12px"><strong>${a.origin === "official" ? tr("Official solution") : tr("Solution suggested by Claude")}</strong>${md(a.solution)}</div>${a.erratum ? `<div class="av re"><strong>${tr("Watch out")}</strong>${md(a.erratum)}</div>` : ""}` : ""}
+ <div class="row">${n < p.length ? `<button data-a="hint">${tr("Hint {0} of {1}", n + 1, p.length)}</button>` : ""}${a.solution && !sol ? `<button data-a="sol">${tr("Show solution")}</button>` : ""}<button data-a="copyText">${tr("Copy for your AI to check")}</button></div>
+ ${a.see ? `<p style="margin:12px 0 0"><button data-a="see">${SEE.has(k) ? tr("Hide the drawing") : tr("See it in the drawing")}</button></p>${SEE.has(k) ? `<div class="box wid" data-wid="${esc(a.see.card)}${a.see.lead ? ":lead" : ""}" ${a.see.case != null ? `data-case="${a.see.case}"` : ""} ${a.see.set ? `data-set="${esc(JSON.stringify(a.see.set))}"` : ""}></div>` : ""}` : ""}${sol && a.solution ? `<div class="av ok" style="margin-top:12px"><strong>${a.origin === "official" ? tr("Official solution") : tr("Solution suggested by the AI")}</strong>${md(a.solution)}</div>${a.erratum ? `<div class="av re"><strong>${tr("Watch out")}</strong>${md(a.erratum)}</div>` : ""}` : ""}
  ${
    sol || !a.solution
      ? `<div class="row" style="margin-top:12px"><span>${tr("How did it go?")}</span>${Object.entries(MARKS)
@@ -960,11 +962,11 @@ const V = {
     const s = C.mock,
       r = S.mockStart ? Math.max(0, s.minutes * 60 - Math.floor((Date.now() - S.mockStart) / 1000)) : null;
     return `<h1>${tr("Mock exam: {0}", esc(s.title))}</h1><p class="sec">${tr("{0} minutes, without notes, on paper or here.", s.minutes)}</p><div class="box"><div class="row sep"><div class="big" id="clock">${r === null ? s.minutes + ":00" : ""}</div><div class="row">${S.mockStart ? `<button data-a="mockstop">${tr("Stop")}</button>` : `<button class="p" data-a="mockstart">${tr("Start")}</button>`}<a href="${esc(fileLink(s.file))}" target="_blank">${tr("Open the exam paper")}</a></div></div></div>
- ${s.sections.map((p, i) => `<div class="box" data-k="mock.${i}"><h3>${esc(p)}</h3><textarea class="cod" aria-label="${esc(p)}">${esc(S.answers["mock." + i])}</textarea></div>`).join("")}<button class="p" data-a="mockcopy">${tr("Copy everything for Claude to check")}</button>`;
+ ${s.sections.map((p, i) => `<div class="box" data-k="mock.${i}"><h3>${esc(p)}</h3><textarea class="cod" aria-label="${esc(p)}">${esc(S.answers["mock." + i])}</textarea></div>`).join("")}<button class="p" data-a="mockcopy">${tr("Copy everything for your AI to check")}</button>`;
   },
   mistakes() {
     const l = mistakes();
-    return `<h1>${tr("My mistakes")}</h1><p class="sec">${tr("Review them before you start. Mark them once you get them right without looking.")}</p><p><button data-a="prog">${tr("Copy my progress for Claude")}</button></p>${
+    return `<h1>${tr("My mistakes")}</h1><p class="sec">${tr("Review them before you start. Mark them once you get them right without looking.")}</p><p><button data-a="prog">${tr("Copy my progress for your AI")}</button></p>${
       l.length
         ? l
             .sort((a, b) => a.ok - b.ok)
@@ -1224,11 +1226,13 @@ function widget(el) {
     z.innerHTML = `<svg viewBox="0 0 ${E.width || 800} ${E.height || 360}" role="img" aria-label="${esc(E.title)}">${(
       E.edges || []
     )
-      .map(([a, b, t]) => {
+      .map(([a, b, t], n, all) => {
         const A = N[a],
           B = N[b],
+          /* The way back shares the line: its text goes under it */
+          back = all.slice(0, n).some((e) => e[0] === b && e[1] === a),
           on = q.active?.includes(a) && q.active.includes(b);
-        return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${on ? "var(--ac)" : "var(--lin)"}" stroke-width="${on ? 4 : 2}"/>${t ? `<text x="${(A.x + B.x) / 2}" y="${(A.y + B.y) / 2 - 7}" text-anchor="middle">${esc(t)}</text>` : ""}`;
+        return `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${on ? "var(--ac)" : "var(--lin)"}" stroke-width="${on ? 4 : 2}"/>${t ? `<text x="${(A.x + B.x) / 2}" y="${(A.y + B.y) / 2 + (back ? 20 : -7)}" text-anchor="middle">${esc(t)}</text>` : ""}`;
       })
       .join("")}${E.nodes
       .map((n) => {
@@ -4291,7 +4295,7 @@ function render() {
       .map(([k, n]) => `<button data-go="${k}">${n}</button>`)
       .join(
         "",
-      )}<p class="small sec" id="live" style="margin:6px 12px;max-width:220px" ${live ? "" : "hidden"}>${tr("Claude can see what you do here. It is saved only on this computer.")}</p></div></details>`;
+      )}<p class="small sec" id="live" style="margin:6px 12px;max-width:220px" ${live ? "" : "hidden"}>${tr("Your AI can see what you do here. It is saved only on this computer.")}</p></div></details>`;
   M.className = s === "map" ? "wide" : "";
   M.innerHTML = V[s](id, n);
   if (s === "map") graph(document.getElementById("g3"), id);
@@ -4303,12 +4307,12 @@ function render() {
   fitFormulas();
 }
 document.title = C.course;
-/* When Claude rebuilds the app this tab refreshes itself, unless you are in the middle of a round, an exercise or the mock exam */
+/* When the AI rebuilds the app this tab refreshes itself, unless you are in the middle of a round, an exercise or the mock exam */
 const VERSION = "__VERSION__",
   STARTED = Date.now();
 let visible = 0;
 function poll() {
-  /* On a web page, like the online demo, there is no Claude next to it */
+  /* On a web page, like the online demo, there is no AI next to it */
   if (document.hidden || location.protocol !== "file:") return;
   findRecorder();
   const s = document.createElement("script");

@@ -156,6 +156,7 @@ def validate(c, root):
                 for k, e in p.get("calc", {}).items(): v[k] = calc(e, v)
                 for t in [p["statement"]] + [x.get("explain", "") for x in p["fields"]] + [x["text"] for x in p["fields"]]:
                     for k in re.findall(r"\{(\w+)\}", t): v[k]
+                    if "}$" in t and t.count("$") % 2: raise ValueError(f"a formula has only one $: {t!r}")
                 for x in p["fields"]:
                     if "options" in x: x["options"][x["correct"]]; continue
                     if not math.isfinite(calc(x["answer"], v)): raise ValueError("the answer is not finite")
@@ -338,6 +339,7 @@ def scene(e):
             if m["kind"] == "curve": w["s"] = calc(m["range"][0], w)
             if m["kind"] == "field" and calc(m["repeat"], w) > 60: raise ValueError("too many field lines (60 at most)")
             if m["kind"] == "arrow" and "to" not in m: m["vector"]
+            if "width" in m and not 1 <= m["width"] <= 12: raise ValueError(f"{m['kind']}: width {m['width']} cannot be seen well. It is in pixels, from 1 to 12")
             for k in VECTORS[m["kind"]] + tuple(k for k in ("to", "vector", "velocity", "acceleration") if k in m):
                 if len(m[k]) != 3: raise ValueError(f"{m['kind']}.{k} needs three values")
                 for x in m[k]: calc(x, w)

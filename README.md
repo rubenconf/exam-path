@@ -2,35 +2,35 @@
 
 **Turn your course folder into an app that shows you why things work, and a step-by-step path to your exam.**
 
-A free [Claude Code](https://claude.com/claude-code) skill for any subject, in any language.
+A free skill for the AI agent you already use. Any subject, any language.
 
 ![Four questions, each answered by a drawing that moves: why a block slips, why a satellite does not fall, why waves cancel and why a processor waits](docs/demo.gif)
 
-## Use it with Claude
+## Use it with your AI
 
-You need [Claude Code](https://claude.com/claude-code). You do not write any code: you talk to it.
+You need an AI agent that can read a folder and run programs on your computer, such as [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex) or [OpenCode](https://opencode.ai). A chat in the browser is not enough. You do not write any code: you talk to it.
 
-**1. Install it.** With Node.js, on any system:
+**1. Install it.** With [Node.js](https://nodejs.org), on any system. It asks which agent you use:
 
 ```bash
-npx skills add rubenconf/exam-path -g -a claude-code
+npx skills add rubenconf/exam-path -g
 ```
 
-Or without Node.js, type these two lines in Claude Code:
+In Claude Code you can also type these two lines, without Node.js:
 
 ```
 /plugin marketplace add rubenconf/exam-path
 /plugin install exam-path@rubenconf
 ```
 
-**2. Put your course in a folder**: syllabus, slides, problem sets and past exams. Open Claude Code there:
+**2. Put your course in a folder**: syllabus, slides, problem sets and past exams. Open your agent there. For example:
 
 ```bash
 cd path/to/your/course
-claude
+claude          # or codex, or opencode
 ```
 
-**3. Say "help me study"**, or type `/exam-path`. Claude reads the folder, asks for what is missing (exam date, grades, hours a day) and builds the app.
+**3. Say "help me study".** It reads the folder, asks for what is missing (exam date, grades, hours a day) and builds the app.
 
 **4. Then just ask**, in your language:
 
@@ -44,9 +44,9 @@ claude
 | Have an answer checked | Paste it in the chat |
 | Change the plan | "I only have 5 days left" |
 
-Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install poppler` (macOS) or `sudo apt install poppler-utils` (Debian, Ubuntu). Without it, Claude reads the PDFs directly.
+Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install poppler` (macOS) or `sudo apt install poppler-utils` (Debian, Ubuntu). Without it, an agent that can open PDFs reads them directly.
 
-> **Privacy.** The app is an HTML file that works offline, and your progress stays in your browser. While you study, it also notes your answers in a file on your computer, so Claude can see where you got stuck without copying anything. Tell Claude to turn that off if you prefer. Claude does read your course files to prepare the material. Do not publish your teachers' slides or exams, or an app made from them.
+> **Privacy.** The app is an HTML file that works offline, and your progress stays in your browser. While you study, it also notes your answers in a file on your computer, so your AI can see where you got stuck without copying anything. Tell it to turn that off if you prefer. Your AI does read your course files to prepare the material. Do not publish your teachers' slides or exams, or an app made from them.
 
 ## What you get
 
@@ -78,7 +78,7 @@ Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install p
 
 Also: drills with new numbers every time, a timed mock exam, a grade calculator and a list of your mistakes.
 
-**In your language.** The interface comes in English, Spanish and Catalan. For others, Claude translates it the first time.
+**In your language.** The interface comes in English, Spanish and Catalan. For others, your AI translates it the first time.
 
 ### Voice for the videos
 
@@ -90,15 +90,15 @@ python3 -m venv ~/.cache/study-voice/env
 ~/.cache/study-voice/env/bin/python -m piper.download_voices en_US-ljspeech-medium --data-dir ~/.cache/study-voice
 ```
 
-On Debian or Ubuntu, the first line may ask for `sudo apt install python3-venv`. Pick a voice for your language, such as `es_ES-davefx-medium` or `ca_ES-upc_ona-medium`, [from the list](https://rhasspy.github.io/piper-samples). Then ask Claude to record the voice of the videos.
+On Debian or Ubuntu, the first line may ask for `sudo apt install python3-venv`. Pick a voice for your language, such as `es_ES-davefx-medium` or `ca_ES-upc_ona-medium`, [from the list](https://rhasspy.github.io/piper-samples). Then ask your AI to record the voice of the videos.
 
 ### What runs on your computer
 
 - Python scripts that read your course folder, and write only in its `Study` folder. They need Python 3.9 or later and install nothing.
 - A small recorder of your answers, reachable only from your computer. It writes `Study/activity.jsonl` and stops after 6 hours without use.
-- Nothing is sent to any server of this project: there is none. The `npx skills` installer, made by Vercel, counts installs anonymously; `DISABLE_TELEMETRY=1` turns that off. Claude reads your files the way it always does.
+- Nothing is sent to any server of this project: there is none. The `npx skills` installer, made by Vercel, counts installs anonymously; `DISABLE_TELEMETRY=1` turns that off. Your agent sends what it reads to its own AI provider, the way it always does. Free models may keep it or train on it: check their terms.
 
-## See an example without Claude
+## See an example without an AI
 
 This opens a made-up physics course in your browser. You need Git and Python 3.9 or later.
 
@@ -125,6 +125,7 @@ If `py` is not found, try `python`. If the browser does not open, open `example/
 ## Before you trust it
 
 - It is a young project, used in depth with only one course so far.
+- It was made with Claude Code. In a test with OpenCode and a short made-up course, two free models (DeepSeek V4.1 Flash and Big Pickle) prepared the whole app in under 15 minutes, with correct solutions; one of them needed two small fixes. Codex and the rest are untested: [tell us how it goes](https://github.com/rubenconf/exam-path/issues).
 - Explanations, exercises and solutions are written by an AI and can be wrong. Check them against your course material. Each idea says which page it comes from.
 - What came up in past exams is a hint, not a promise.
 - Tested on Linux. macOS and Windows still need someone to confirm them.

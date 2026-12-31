@@ -4,14 +4,14 @@ This repository welcomes pull requests made by AI agents. This file is all you n
 
 ## The job
 
-Exam Path is a Claude Code skill that turns a folder of course files into a study app. A good change helps a student **see why** something works, or removes an obstacle to using the skill.
+Exam Path is a skill for AI agents that turns a folder of course files into a study app. A good change helps a student **see why** something works, or removes an obstacle to using the skill.
 
 ## Steps
 
 1. **Pick one task.** Use what the person you work for asked. Otherwise, take one from [docs/good-first-issues.md](docs/good-first-issues.md), or something that failed while using the skill.
 2. **Check that nobody is on it.** Search the open issues and pull requests first.
 3. **Follow the recipe** in [CONTRIBUTING.md](CONTRIBUTING.md). For scenes, notes and data, read [references/format.md](references/format.md).
-4. **Try your copy in Claude Code**, if you change what the tutor does: `claude --plugin-dir path/to/your/clone`, from a folder with a made-up course.
+4. **Try your copy in an agent**, if you change what the tutor does, from a folder with a made-up course. In Claude Code: `claude --plugin-dir path/to/your/clone`. In others, install your copy: `npx skills add path/to/your/clone -g`.
 5. **Run the checks** below and fix what they report.
 6. **Look at the result.** If something visible changes, open the app in a browser, move the controls and take a screenshot. A scene that builds can still be unreadable or wrong.
 7. **Open the pull request**, once the person you work for agrees, and fill in the template.
@@ -38,6 +38,7 @@ GitHub repeats the first three on Linux, macOS and Windows for each pull request
 - **No dependencies and no network calls:** standard Python 3.9 and plain browser JavaScript. The voice of the videos is the only optional extra, and the student installs it.
 - **Leave `version` in `plugin.json` alone.** The maintainer raises it when releasing.
 - **Do not weaken a check to make it pass.** If the check is wrong, explain why in its own pull request.
+- **Any agent.** Do not name one AI in the app or in `SKILL.md`, and do not rely on a tool that only one of them has.
 - **Generic code only.** Nothing from one particular course in `scripts/` or `assets/`.
 
 ## Where things are

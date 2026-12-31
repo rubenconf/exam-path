@@ -154,7 +154,7 @@
  ],
  "exercises": [
   {
-   "id": "ex-for",
+   "id": "ex-for", "theory": ["slope", "see-slope", "topic-for"],
    "topic": "for",
    "type": "exam",
    "title": "A block on a slope",
