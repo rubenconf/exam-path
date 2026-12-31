@@ -266,7 +266,7 @@ A machine in 3D with one cache line in it: the messages, the line travelling, th
 
 ## Videos
 
-Short explanations of 30 to 60 seconds that play inside the app: a voice and subtitles over widgets that move by themselves. They go in `course.json`, next to `theory`. If `idea` is set, its screen shows a button to watch the video.
+Short explanations of 30 to 60 seconds that play inside the app: a voice and subtitles over drawings that move by themselves, with a camera that goes to what is being said. They go in `course.json`, next to `theory`. If `idea` is set, its screen shows a button to watch the video.
 
 ```json
 {"videos": [
@@ -282,7 +282,13 @@ Short explanations of 30 to 60 seconds that play inside the app: a voice and sub
 - It shows either `show` (text, formula or `diagram`) or `card`, the `id` of a card with a widget. Consecutive shots with the same card keep it running.
 - `set` puts controls at a value when the shot starts. `to` moves them there little by little. On a scene with a `body`, changing a control starts the movement again, so use `set`.
 - `step` goes to that step of a `steps` widget, counting from 1. `press` presses buttons of a `coherence` widget: `"2w"` is core 2 writes, `"0r"` is core 0 reads. Leave 7 seconds for each.
-- The voice is the one in the student's system or browser. Without one there are still subtitles. Voices that use the internet are marked, and never chosen by default.
+- `lead: true` uses the `lead` drawing of the card instead of its `widget`.
+- `t: [from, to]` runs a `trace` from one moment to another while the line is spoken. Leave it out and the drawing stands still where it was.
+- `mark: ["A:2:1"]` makes cells of a `trace` pulse (`array:row:column`, from 0): the ones being named.
+- `zoom: {"on": "A:2:1", "by": 2.2}` moves the camera there, for `trace` (a cell, an array, `P0`, `workers`) and `coherence` (`c0` cache, `m0` memory, `d0` directory). Without it the whole drawing is seen.
+- `note` puts a formula or a few words on top of the drawing.
+- **Voice.** `python3 scripts/voice.py <folder>/Study/course.json` records every line on this computer with [Piper](https://github.com/OHF-Voice/piper1-gpl) and rebuilds the app. The picture follows the recording. The first time it downloads about 270 MB; the texts are never sent anywhere. Run it again after changing a line: only new ones are recorded. `"voice"` at the top of `course.json` picks another Piper voice.
+- Without recordings, it uses a voice of the student's system or browser, or only subtitles. Voices that use the internet are marked, and never chosen by default.
 
 ## Confusions and advice
 

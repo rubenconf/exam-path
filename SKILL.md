@@ -69,7 +69,7 @@ The goal is that the student **sees why**, and then the formal theory feels obvi
 - Look at each new scene in a browser before handing it over: is it readable at a glance, and does the control change something visible?
 - If a scene would add nothing, do not make one.
 
-**Videos.** For the ideas that cost the student most, or when they ask, add a short video (`videos` in the format doc): a narrated walk through scenes that already exist. Follow one thread: a question, what happens, why, and the formula or rule at the end. Four to seven shots, one short spoken sentence each, under 60 seconds. What is said must be what is on screen at that moment, so watch it once in a browser before handing it over. They play inside the app; they are not video files.
+**Videos.** For the ideas that cost the student most, or when they ask, add a short video (`videos` in the format doc): a narrated walk through scenes that already exist. Follow one thread: a question, what happens, why, and the formula or rule at the end. Five to nine shots, one or two short spoken sentences each, about a minute. Something must move or be pointed at in every shot: run the code with `t`, go to the cell being named with `zoom` and `mark`, put the formula on top with `note`. Then record the voice with `python3 <skill>/scripts/voice.py <folder>/Study/course.json`. The first time it downloads about 270 MB, so ask before. In `voice`, write symbols as they are said ("P0" is "pe cero" in Spanish). What is said must be what is on screen at that moment, so watch it once in a browser before handing it over. They play inside the app; they are not video files.
 
 ### Rewrite the theory
 

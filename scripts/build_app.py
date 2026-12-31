@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate course.json and its notes, and build the app as one HTML file that works offline."""
-import ast, json, math, operator, random, re, sys, time
+import hashlib, ast, json, math, operator, random, re, sys, time, wave
 from datetime import date
 from pathlib import Path
 
@@ -280,19 +280,27 @@ def video(x, c, topics, ideas):
     x["title"]
     if x["topic"] not in topics: raise ValueError(f"unknown topic {x['topic']!r}")
     if x.get("idea") and x["idea"] not in ideas: raise ValueError(f"unknown idea {x['idea']!r}")
-    widgets = {t["id"]: t["widget"] for t in c.get("theory", []) if t.get("widget")}
+    widgets = {(t["id"], k == "lead"): t[k] for t in c.get("theory", []) for k in ("lead", "widget") if t.get(k)}
     if not x["shots"]: raise ValueError("no shots")
     seconds = sum(max(s.get("seconds", 0), 1.3 + len(s["say"]) / 14, 7 * len(s.get("press", []))) for s in x["shots"])
     if seconds > 120: raise ValueError(f"{seconds:.0f} s is too long: 120 at most, better under 60")
     for n, s in enumerate(x["shots"], 1):
         if len(s["say"]) > 200: raise ValueError(f"shot {n}: 'say' has {len(s['say'])} characters, 200 at most")
         if ("card" in s) == ("show" in s): raise ValueError(f"shot {n}: needs either 'card' or 'show'")
-        moves = {k for k in ("set", "to", "step", "press") if k in s}
+        moves = {k for k in ("set", "to", "step", "press", "t", "mark", "zoom") if k in s}
         if "show" in s:
             if moves: raise ValueError(f"shot {n}: {sorted(moves)} only work with a card")
             continue
-        if s["card"] not in widgets: raise ValueError(f"shot {n}: card {s['card']!r} has no widget")
-        w = widgets[s["card"]]
+        if (s["card"], bool(s.get("lead"))) not in widgets: raise ValueError(f"shot {n}: card {s['card']!r} has no {'lead' if s.get('lead') else 'widget'}")
+        w = widgets[s["card"], bool(s.get("lead"))]
+        if ("t" in s or "mark" in s) and w["type"] != "trace": raise ValueError(f"shot {n}: 't' and 'mark' are for trace widgets")
+        if "t" in s and not (len(s["t"]) == 2 and 0 <= s["t"][0] <= s["t"][1]): raise ValueError(f"shot {n}: 't' is [from, to]")
+        if "zoom" in s:
+            if w["type"] not in ("trace", "coherence") or not 1 <= s["zoom"]["by"] <= 4: raise ValueError(f"shot {n}: bad zoom")
+            places = r"P\d+|workers|(" + "|".join(re.escape(a["id"]) for a in w["arrays"]) + r")(:\d+:\d+)?" if w["type"] == "trace" else r"[cmd]\d+"
+            if not re.fullmatch(places, s["zoom"]["on"]): raise ValueError(f"shot {n}: cannot zoom on {s['zoom']['on']!r}")
+        for q in s.get("mark", []):
+            if not re.fullmatch("(" + "|".join(re.escape(a["id"]) for a in w["arrays"]) + r"):\d+:\d+", q): raise ValueError(f"shot {n}: bad cell {q!r}")
         controls = {k["id"]: k for k in w.get("controls", [])}
         for m in ("set", "to"):
             for k, v in s.get(m, {}).items():
@@ -424,9 +432,23 @@ def widget(e):
 def app_file(origin, c):
     return origin.parent / f"{c['ui'].get(APP_NAME, APP_NAME)}.html"
 
+def voice_file(c, shot):
+    """The recorded line of a shot. Its name changes with the text and the voice."""
+    return hashlib.sha256(f"{c.get('voice', c['lang'])}|{shot.get('voice', shot['say'])}".encode("utf-8")).hexdigest()[:16] + ".wav"
+
+def add_voices(c, folder):
+    """Tell the app which lines are recorded and how long they last."""
+    for x in c.get("videos", []):
+        for s in x["shots"]:
+            f = folder / "voice" / voice_file(c, s)
+            if f.is_file():
+                with wave.open(str(f)) as w: s["audio"] = ["voice/" + f.name, round(w.getnframes() / w.getframerate(), 2)]
+
 def build(c, origin):
     """Write the app and tell the tab that is already open."""
     v = str(time.time_ns())
+    c = json.loads(json.dumps(c))     # the recordings are not part of course.json
+    add_voices(c, origin.parent)
     data = json.dumps(c, ensure_ascii=False).replace("<", "\\u003c")
     page = (SKILL / "assets" / "app.html").read_text("utf-8")
     custom = origin.parent / "custom.js"      # optional: runs before the app starts

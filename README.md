@@ -63,9 +63,9 @@ Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install p
 
 ![A cache line travelling between the nodes of a NUMA machine](docs/caches.png)
 
-**Short videos** for the hard ideas, with subtitles, and with voice if your browser has one.
+**Short narrated videos** for the hard ideas. The drawing moves, the camera goes to what is being explained, and a voice recorded on your computer tells it. Subtitles included.
 
-![A video about friction: the slope rises while the narration explains it](docs/video.png)
+![A video about a shared matrix: the camera goes to the cell that has to wait while the row it needs travels](docs/video.png)
 
 **The whole course in 3D.** Every idea and exercise, and how they connect.
 

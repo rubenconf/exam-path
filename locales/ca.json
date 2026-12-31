@@ -313,5 +313,7 @@
  "It is the cell itself, with its old value.": "És la mateixa casella, amb el valor vell.",
  "It belongs to {0} itself.": "És del mateix {0}.",
  "It belongs to {0}, so it has to be sent.": "És de {0}: l'hi ha d'enviar.",
- "The code does not read it in this step.": "El codi no la llegeix en aquest pas."
+ "The code does not read it in this step.": "El codi no la llegeix en aquest pas.",
+ "Turn sound on": "Activa el so",
+ "Turn sound off": "Treu el so"
 }

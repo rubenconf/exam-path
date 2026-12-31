@@ -3,6 +3,7 @@ __pycache__/
 .live.js
 activity.jsonl
 example*/Study/*.html
+example*/Study/voice/
 # Personal notes and grades are never uploaded
 /Study/
 *.pdf

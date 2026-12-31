@@ -313,5 +313,7 @@
  "It is the cell itself, with its old value.": "Es la propia casilla, con su valor viejo.",
  "It belongs to {0} itself.": "Es del propio {0}.",
  "It belongs to {0}, so it has to be sent.": "Es de {0}: se la tiene que enviar.",
- "The code does not read it in this step.": "El código no la lee en este paso."
+ "The code does not read it in this step.": "El código no la lee en este paso.",
+ "Turn sound on": "Activar sonido",
+ "Turn sound off": "Quitar sonido"
 }
