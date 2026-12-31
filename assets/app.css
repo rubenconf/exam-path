@@ -1244,6 +1244,9 @@ nav #update {
   nav summary {
     padding: 9px 12px;
   }
+  nav .brand {
+    flex-basis: 100%;
+  }
   .track > li {
     gap: 12px;
     grid-template-columns: 44px minmax(0, 1fr);

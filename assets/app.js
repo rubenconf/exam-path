@@ -4308,7 +4308,8 @@ const VERSION = "__VERSION__",
   STARTED = Date.now();
 let visible = 0;
 function poll() {
-  if (document.hidden) return;
+  /* On a web page, like the online demo, there is no Claude next to it */
+  if (document.hidden || location.protocol !== "file:") return;
   findRecorder();
   const s = document.createElement("script");
   s.src = ".version.js?" + Date.now();

@@ -4,7 +4,7 @@
 
 A free [Claude Code](https://claude.com/claude-code) skill for any subject, in any language.
 
-![Four interactive scenes: a charge spiralling in a magnetic field, the field of two charges, two waves adding up and the field of a magnet](docs/scenes.gif)
+![Four questions, each answered by a drawing that moves: why a block slips, why a satellite does not fall, why waves cancel and why a processor waits](docs/demo.gif)
 
 ## Use it with Claude
 
@@ -57,6 +57,8 @@ Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install p
 **Ideas you can move.** Something to look at first, then a short explanation and its formula.
 
 ![An idea about electric charges, with a 3D scene and its formula](docs/step.png)
+
+![Four interactive scenes: a charge spiralling in a magnetic field, the field of two charges, two waves adding up and the field of a magnet](docs/scenes.gif)
 
 **Code you can watch.** For programming courses, a loop moves over its matrix and shows what each step needs, who has it and who waits. Cache lines travel between the nodes of a machine. Each drawing has a guided explanation, examples and exercises.
 

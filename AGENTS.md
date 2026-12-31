@@ -50,4 +50,5 @@ GitHub repeats the first three on Linux, macOS and Windows for each pull request
 | The app itself | `assets/app.js` and `assets/app.css`. `build_app.py` puts them inside `app.html` |
 | The data format | `references/format.md` and the checks in `scripts/build_app.py`, together |
 | Reading course files | `scripts/inventory.py` |
+| The online demo | `scripts/build_demo.py`. It is the example course, and GitHub publishes it after each change |
 | What is tested | `tests/app.js`. If you add a feature, add its check |

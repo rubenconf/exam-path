@@ -1,0 +1,42 @@
+name: demo
+# Publishes the example course at https://rubenconf.github.io/exam-path/
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: read
+concurrency: demo
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      on: ${{ steps.pages.outputs.on }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/build_demo.py site
+      - name: Is GitHub Pages on in this repository?      # in a copy it usually is not
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then echo "on=yes" >> "$GITHUB_OUTPUT"
+          else echo "Pages is off: the demo was built but not published"; fi
+      - if: steps.pages.outputs.on == 'yes'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  publish:
+    needs: build
+    if: needs.build.outputs.on == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5
