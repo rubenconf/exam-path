@@ -130,7 +130,7 @@ Use the *It failed on my course* template. The useful part is the shape of your 
 | `SKILL.md` | What Claude has to do |
 | `references/format.md` | Format of the data, the notes and the widgets |
 | `scripts/` | Read the folder; validate, build, change and open the app |
-| `assets/app.html` | The app template, in one file |
+| `assets/` | The app: `app.js`, `app.css` and the page that holds them. The build makes one file |
 | `locales/` | Translations. English is in the template itself |
 | `example/` | A made-up physics course |
 

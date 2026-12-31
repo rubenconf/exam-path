@@ -15,7 +15,7 @@ OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast
 FUNCTIONS = {"max": max, "min": min, "cond": lambda c, a, b: a if c else b, "mod": lambda a, b: a % b,
              "floor": math.floor, "ceil": math.ceil, "pow": pow, "log2": math.log2,
              "sqrt": math.sqrt, "abs": abs, "exp": math.exp, "ln": math.log, "sin": math.sin, "cos": math.cos, "tan": math.tan, "atan2": math.atan2}
-# Texts this script needs from the locale files, besides the ones in app.html
+# Texts this script needs from the locale files, besides the ones in app.js
 APP_NAME = "Open app"
 HEADINGS = ("Simpler", "Related", "In the exam", "What to read")
 
@@ -35,7 +35,7 @@ def calc(expr, v):
 
 def app_texts():
     """Every text the interface can show, in English."""
-    found = re.findall(r'\btr\("((?:[^"\\]|\\.)*)"', (SKILL / "assets" / "app.html").read_text("utf-8"))
+    found = re.findall(r'\btr\(\s*"((?:[^"\\]|\\.)*)"', (SKILL / "assets" / "app.js").read_text("utf-8"))
     return sorted({*found, APP_NAME, *HEADINGS})
 
 def locale_errors(texts):
@@ -450,7 +450,8 @@ def build(c, origin):
     c = json.loads(json.dumps(c))     # the recordings are not part of course.json
     add_voices(c, origin.parent)
     data = json.dumps(c, ensure_ascii=False).replace("<", "\\u003c")
-    page = (SKILL / "assets" / "app.html").read_text("utf-8")
+    page, style, script = ((SKILL / "assets" / f"app.{x}").read_text("utf-8") for x in ("html", "css", "js"))
+    page = page.replace("__STYLE__", style).replace("__SCRIPT__", script)
     custom = origin.parent / "custom.js"      # optional: runs before the app starts
     if custom.is_file(): page = page.replace('<script type="application/json"', "<script>" + custom.read_text("utf-8").replace("</script", "<\\/script") + '</script>\n<script type="application/json"', 1)
     target = app_file(origin, c)

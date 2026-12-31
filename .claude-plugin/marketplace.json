@@ -1,0 +1,12 @@
+{
+  "name": "rubenconf",
+  "description": "The study tutor",
+  "owner": {"name": "rubenconf"},
+  "plugins": [
+    {
+      "name": "study",
+      "source": "./",
+      "description": "Turn a folder of course files into an app that shows how things work, and a tutor that gets you to the exam."
+    }
+  ]
+}

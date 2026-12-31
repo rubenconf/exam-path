@@ -10,16 +10,11 @@ A free [Claude Code](https://claude.com/claude-code) skill for any subject, in a
 
 You need [Claude Code](https://claude.com/claude-code). You do not write any code: you talk to it.
 
-**1. Install the skill.** With Node.js, on any system:
+**1. Install it.** Type these two lines in Claude Code:
 
-```bash
-npx skills add rubenconf/study -g -a claude-code
 ```
-
-Or with Git, in PowerShell, macOS or Linux:
-
-```bash
-git clone https://github.com/rubenconf/study.git "$HOME/.claude/skills/study"
+/plugin marketplace add rubenconf/study
+/plugin install study@rubenconf
 ```
 
 **2. Put your course in a folder**: syllabus, slides, problem sets and past exams. Open Claude Code there:
@@ -29,7 +24,7 @@ cd path/to/your/course
 claude
 ```
 
-**3. Type `/study`.** Claude reads the folder, asks for what is missing (exam date, grades, hours a day) and builds the app.
+**3. Say "help me study"**, or type `/study:study`. Claude reads the folder, asks for what is missing (exam date, grades, hours a day) and builds the app.
 
 **4. Then just ask**, in your language:
 
@@ -63,7 +58,7 @@ Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install p
 
 ![A cache line travelling between the nodes of a NUMA machine](docs/caches.png)
 
-**Short narrated videos** for the hard ideas. The drawing moves, the camera goes to what is being explained, and a voice recorded on your computer tells it. Subtitles included.
+**Short narrated videos** for the hard ideas. The drawing moves and the camera goes to what is being explained, with subtitles and [a voice](#voice-for-the-videos) if you install one.
 
 ![A video about a shared matrix: the camera goes to the cell that has to wait while the row it needs travels](docs/video.png)
 
@@ -76,6 +71,24 @@ Optional: `pdftotext` makes reading PDFs faster. Install it with `brew install p
 Also: drills with new numbers every time, a timed mock exam, a grade calculator and a list of your mistakes.
 
 **In your language.** The interface comes in English, Spanish and Catalan. For others, Claude translates it the first time.
+
+### Voice for the videos
+
+Optional. The videos have subtitles; to hear them too, install [Piper](https://github.com/OHF-Voice/piper1-gpl), a free voice program that works offline. It takes about 300 MB. On macOS or Linux:
+
+```bash
+python3 -m venv ~/.cache/study-voice/env
+~/.cache/study-voice/env/bin/python -m pip install piper-tts==1.9.3
+~/.cache/study-voice/env/bin/python -m piper.download_voices en_US-ljspeech-medium --data-dir ~/.cache/study-voice
+```
+
+On Debian or Ubuntu, the first line may ask for `sudo apt install python3-venv`. Pick a voice for your language, such as `es_ES-davefx-medium` or `ca_ES-upc_ona-medium`, [from the list](https://rhasspy.github.io/piper-samples). Then ask Claude to record the voice of the videos.
+
+### What runs on your computer
+
+- Python scripts that read your course folder, and write only in its `Study` folder. They need Python 3.9 or later and install nothing.
+- A small recorder of your answers, reachable only from your computer. It writes `Study/activity.jsonl` and stops after 6 hours without use.
+- Nothing is sent to any server of this project: there is none. Claude reads your files the way it always does.
 
 ## See an example without Claude
 

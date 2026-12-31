@@ -14,7 +14,7 @@ python3 scripts/open_app.py example/Study/course.json
 
 - **Why it helps:** many students use Windows, and nobody has confirmed these commands there yet.
 - **Files:** `README.md`, only if a command fails.
-- **Done when:** the "Try it" and "Use it" commands have been run in PowerShell, copied from the README, with the Windows, Python and browser versions noted, and any wrong command is corrected. An exercise with accents, added with `scripts/change.py` through Claude Code, shows up right in the app.
+- **Done when:** the commands of "Use it with Claude" and "See an example without Claude" have been run in PowerShell, copied from the README, with the Windows, Python and browser versions noted, and any wrong command is corrected. An exercise with accents, added with `scripts/change.py` through Claude Code, shows up right in the app.
 - **Check:** the README commands themselves.
 - **Effort:** easy, 20 min. **Labels:** `good first issue`, `windows`, `docs`
 
@@ -77,7 +77,7 @@ python3 scripts/open_app.py example/Study/course.json
 ## 9. Use the whole app with only the keyboard
 
 - **Why it helps:** some students cannot use a mouse, and moving pictures make some people unwell.
-- **Files:** `assets/app.html`.
+- **Files:** `assets/app.js` and `assets/app.css`.
 - **Done when:** every screen has been tried with the keyboard alone and with "reduce motion" on, the problems are listed in the issue, and at least one is fixed.
 - **Check:** the check above, going through the guide, a scene, the 3D map, a quiz and a video.
 - **Effort:** medium, 60 min. **Labels:** `help wanted`, `accessibility`

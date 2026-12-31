@@ -287,7 +287,7 @@ Short explanations of 30 to 60 seconds that play inside the app: a voice and sub
 - `mark: ["A:2:1"]` makes cells of a `trace` pulse (`array:row:column`, from 0): the ones being named.
 - `zoom: {"on": "A:2:1", "by": 2.2}` moves the camera there, for `trace` (a cell, an array, `P0`, `workers`) and `coherence` (`c0` cache, `m0` memory, `d0` directory). Without it the whole drawing is seen.
 - `note` puts a formula or a few words on top of the drawing.
-- **Voice.** `python3 scripts/voice.py <folder>/Study/course.json` records every line on this computer with [Piper](https://github.com/OHF-Voice/piper1-gpl) and rebuilds the app. The picture follows the recording. The first time it downloads about 270 MB; the texts are never sent anywhere. Run it again after changing a line: only new ones are recorded. `"voice"` at the top of `course.json` picks another Piper voice.
+- **Voice.** `python3 scripts/voice.py <folder>/Study/course.json` records every line on this computer with [Piper](https://github.com/OHF-Voice/piper1-gpl), if the student has installed it (see the README), and rebuilds the app. The picture follows the recording. Run it again after changing a line: only new ones are recorded. `"voice"` at the top of `course.json` picks another Piper voice.
 - Without recordings, it uses a voice of the student's system or browser, or only subtitles. Voices that use the internet are marked, and never chosen by default.
 
 ## Confusions and advice
