@@ -4178,7 +4178,7 @@ function renderGrade() {
 }
 const answerText = (x, a, k) =>
   [
-    tr("Check my answer (study skill)."),
+    tr("Check my answer (exam-path skill)."),
     tr("Course: {0}", C.course),
     tr("Exercise: {0}", a.id === "_" ? x.title : tr("{0}, part {1}", x.title, a.id)),
     tr("Source: {0}", x.file ? (x.page ? tr("{0}, page {1}", x.file, x.page) : x.file) : "-"),
@@ -4190,7 +4190,7 @@ const answerText = (x, a, k) =>
 function progressText() {
   const li = (l) => l.map((x) => "- " + x).join("\n") || tr("- none");
   return [
-    tr("My progress (study skill). Update the progress file and tell me what to do next."),
+    tr("My progress (exam-path skill). Update the progress file and tell me what to do next."),
     tr("Course: {0}", C.course),
     tr("Date: {0}", today()),
     "",
@@ -4519,7 +4519,7 @@ document.addEventListener("click", (e) => {
     case "mockcopy":
       return copyText(
         [
-          tr("Check my mock exam (study skill)."),
+          tr("Check my mock exam (exam-path skill)."),
           tr("Course: {0}", C.course),
           tr("Exam: {0}", C.mock.title),
           tr("Source: {0}", C.mock.file),

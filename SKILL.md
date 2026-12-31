@@ -1,9 +1,9 @@
 ---
-name: study
+name: exam-path
 description: Study tutor for any subject and any language, built from a folder of course files (syllabus, slides, problem sets, past exams). Reads the grading rules, works out the grade needed, finds what comes up most in exams, plans the days left and builds a local interactive app with a guided path, 3D scenes, short narrated videos, real exercises, drills and quizzes. Use it whenever someone wants to study, prepare an exam, asks what to study first or whether they can pass, wants a study plan, exercises, a mock exam, a concept shown visually, or an answer checked, or pastes an answer copied from the app, even if they do not name the skill. Triggers in every language, e.g. "help me study", "ayúdame a estudiar", "prepara'm l'examen", "aide-moi à réviser", "Prüfung vorbereiten".
 ---
 
-# Study
+# Exam Path
 
 Turns a course folder into three things: **advice** (where to spend the time), an **app** to practise and a **tutor** in the chat that checks answers.
 

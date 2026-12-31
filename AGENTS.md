@@ -4,7 +4,7 @@ This repository welcomes pull requests made by AI agents. This file is all you n
 
 ## The job
 
-`study` is a Claude Code skill that turns a folder of course files into a study app. A good change helps a student **see why** something works, or removes an obstacle to using the skill.
+Exam Path is a Claude Code skill that turns a folder of course files into a study app. A good change helps a student **see why** something works, or removes an obstacle to using the skill.
 
 ## Steps
 

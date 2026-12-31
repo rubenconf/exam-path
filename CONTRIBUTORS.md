@@ -1,6 +1,6 @@
 # Contributors
 
-People who have improved `study` and chose to be listed. Add your own line in your pull request, or leave it out.
+People who have improved Exam Path and chose to be listed. Add your own line in your pull request, or leave it out.
 
 | Who | What |
 | --- | --- |

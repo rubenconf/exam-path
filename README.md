@@ -1,6 +1,6 @@
-# study
+# Exam Path
 
-**Turn a folder of course files into an app that shows you how things work, and a tutor that gets you to the exam.**
+**Turn your course folder into an app that shows you why things work, and a step-by-step path to your exam.**
 
 A free [Claude Code](https://claude.com/claude-code) skill for any subject, in any language.
 
@@ -14,7 +14,7 @@ You need [Claude Code](https://claude.com/claude-code). You do not write any cod
 
 ```
 /plugin marketplace add rubenconf/study
-/plugin install study@rubenconf
+/plugin install exam-path@rubenconf
 ```
 
 **2. Put your course in a folder**: syllabus, slides, problem sets and past exams. Open Claude Code there:
@@ -24,7 +24,7 @@ cd path/to/your/course
 claude
 ```
 
-**3. Say "help me study"**, or type `/study:study`. Claude reads the folder, asks for what is missing (exam date, grades, hours a day) and builds the app.
+**3. Say "help me study"**, or type `/exam-path:exam-path`. Claude reads the folder, asks for what is missing (exam date, grades, hours a day) and builds the app.
 
 **4. Then just ask**, in your language:
 

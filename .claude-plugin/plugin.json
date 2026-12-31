@@ -1,11 +1,21 @@
 {
-  "name": "study",
-  "displayName": "Study",
-  "version": "0.1.0",
-  "description": "Turn a folder of course files into an app that shows how things work, and a tutor that gets you to the exam. Any subject, any language.",
-  "author": {"name": "rubenconf", "url": "https://github.com/rubenconf"},
+  "name": "exam-path",
+  "displayName": "Exam Path",
+  "version": "0.2.0",
+  "description": "Turn your course folder into an app that shows you why things work, and a step-by-step path to your exam. Any subject, any language.",
+  "author": {
+    "name": "rubenconf",
+    "url": "https://github.com/rubenconf"
+  },
   "homepage": "https://github.com/rubenconf/study",
   "repository": "https://github.com/rubenconf/study",
   "license": "MIT",
-  "keywords": ["study", "exam", "tutor", "students", "education", "visualization"]
+  "keywords": [
+    "study",
+    "exam",
+    "tutor",
+    "students",
+    "education",
+    "visualization"
+  ]
 }

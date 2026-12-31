@@ -1,12 +1,17 @@
 {
   "name": "rubenconf",
-  "description": "The study tutor",
-  "owner": {"name": "rubenconf"},
+  "description": "Exam Path, a study tutor for any subject",
+  "owner": {
+    "name": "rubenconf"
+  },
   "plugins": [
     {
-      "name": "study",
+      "name": "exam-path",
       "source": "./",
-      "description": "Turn a folder of course files into an app that shows how things work, and a tutor that gets you to the exam."
+      "description": "Turn your course folder into an app that shows you why things work, and a step-by-step path to your exam."
     }
-  ]
+  ],
+  "renames": {
+    "study": "exam-path"
+  }
 }
